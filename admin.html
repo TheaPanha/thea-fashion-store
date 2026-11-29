@@ -273,6 +273,7 @@
   .ad-mxn { white-space: nowrap; text-align: left !important; }
   .ad-mxn i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; border: 1px solid rgba(0,0,0,.2); vertical-align: -1px; }
   .ad-mq { width: 56px; height: 30px; padding: 0 4px; border: 1px solid var(--border); border-radius: 8px; background: #FBF8F4; font: 600 13px inherit; text-align: center; }
+  .sv { display: inline-block; vertical-align: -4px; flex: none; }
   .ad-sizes2 { margin-bottom: 10px; }
   .ad-sznew { flex: 1 1 110px; min-width: 0; }
   .ad-sizes2 .ad-lab { font-size: 13px; color: var(--muted, #8A7468); margin: 2px 0 6px; font-weight: 600; }
@@ -650,7 +651,29 @@ const PRODUCTS = [
 const MANUAL_SALE = {};   // បញ្ចុះតម្លៃដោយដៃ { លេខទំនិញ: តម្លៃថ្មី } (ទទេ = ជ្រើសស្វ័យប្រវត្តិ)
 const HIDDEN = [];        // លេខទំនិញដែលលាក់
 const STOCK = {};         // ស្តុក { លេខទំនិញ: ចំនួននៅសល់ } (0 = អស់ស្តុក, គ្មានក្នុងបញ្ជី = គ្មានកំណត់)
+// រូបតំណាង SVG (ជំនួសអេម៉ូជី)
+const ICONS = {
+  bag: '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  flame: '<path d="M12 3s5 3.6 5 9a5 5 0 0 1-10 0c0-2 1-3.6 2-4.6 0 2 1 3 2 3 0-2-.4-4 1-7.4Z"/>',
+  shirt: '<path d="M8 4 3.5 7l2 3.2L8 9v11h8V9l2.5 1.2 2-3.2L16 4c-.5 1.6-2 2.4-4 2.4S8.5 5.6 8 4Z"/>',
+  pants: '<path d="M7 3h10l1 18h-4.4L12 11l-1.6 10H6L7 3Z"/><path d="M7.2 7h9.6"/>',
+  dress: '<path d="M9.5 3h5l-.8 5L19 21H5l5.3-13-.8-5Z"/><path d="M10 8h4"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16v4M17 18h4"/>',
+  handbag: '<rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',
+  box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  refund: '<path d="M3 8h16a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2V8Z"/><path d="M3 8l3.5-4H17v4M16 14.5h2.5"/>',
+  reorder: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 3h5"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/>',
+  download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+};
+const ic = (n, s = 20) => `<svg class="sv" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 const SETTINGS = {        // ការកំណត់រចនា និងហាង
+  care: "បោកដោយទឹកត្រជាក់ ហើយហាលក្នុងម្លប់ ដើម្បីរក្សាពណ៌ឲ្យបានយូរ",   // ថែរក្សា (អត្ថបទលំនាំដើមសម្រាប់ទំនិញទាំងអស់ · កែបានក្នុង admin)
   name: "Thea Fashion",
   eyebrow: "NEW COLLECTION · ខោអាវទាន់សម័យ",
   tagline: "ខោអាវស្អាតៗ ទាន់សម័យ គ្រប់ទំហំ សម្រាប់ជាប់ចិត្តអ្នកគ្រប់ថ្ងៃ",
@@ -670,6 +693,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   logoImg: "",
   ownerImg: "",
   headerImg: "",
+  coverImg: "",          // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
   headerName: "",
   adminImg: "",
   showTimer: 1,
@@ -784,7 +808,7 @@ function loadAdminData() {
   } catch (e) {}
   try { adminImages = JSON.parse(localStorage.getItem("adminImages") || "{}") || {}; } catch (e) { adminImages = {}; }
   Object.entries(adminData.edits).forEach(([k, v]) => { if (PRODUCTS[k]) Object.assign(PRODUCTS[k], v); });
-  (adminData.added || []).forEach((a) => PRODUCTS.push({ name: a.name, place: a.place, price: a.price, desc: a.desc || "" }));
+  (adminData.added || []).forEach((a) => PRODUCTS.push({ name: a.name, place: a.place, price: a.price, desc: a.desc || "", care: a.care || "" }));
 }
 if (adminOn) loadAdminData();
 let settings = { ...SETTINGS, ...(adminOn ? adminData.settings : {}) };
@@ -1120,11 +1144,11 @@ function saveAdmin() {
   PRODUCTS.forEach((p, k) => {
     if (k >= ORIG_PRODUCTS.length) return;
     const o = ORIG_PRODUCTS[k], d = {};
-    ["name", "place", "price", "desc"].forEach((f) => { if ((p[f] || "") !== (o[f] || "")) d[f] = p[f] || ""; });
+    ["name", "place", "price", "desc", "care"].forEach((f) => { if ((p[f] || "") !== (o[f] || "")) d[f] = p[f] || ""; });
     if (Object.keys(d).length) edits[k] = d;
   });
   adminData.edits = edits;
-  adminData.added = PRODUCTS.slice(ORIG_PRODUCTS.length).map((p) => ({ name: p.name, place: p.place, price: p.price, desc: p.desc || "" }));
+  adminData.added = PRODUCTS.slice(ORIG_PRODUCTS.length).map((p) => ({ name: p.name, place: p.place, price: p.price, desc: p.desc || "", care: p.care || "" }));
   try { localStorage.setItem("adminData", JSON.stringify(adminData)); } catch (e) {}
   flashSaved(); sbPush();
 }
@@ -1217,6 +1241,8 @@ function adminRows(q) {
         <div class="ad-mx">${adMatrix(p.place, n)}</div>
         ${adGallery(n)}
         <textarea class="ad-input ad-desc" data-f="desc" rows="3" placeholder="ពិពណ៌នាទំនិញ (ក្រណាត់ ទ្រង់ទ្រាយ ពណ៌...) · ទុកទទេ = ប្រើអត្ថបទស្វ័យប្រវត្តិ">${esc(p.desc || "")}</textarea>
+        <div class="ad-lab" style="font-size:13px;font-weight:600;margin:8px 0 4px">ថែរក្សា</div>
+        <textarea class="ad-input ad-desc" data-f="care" rows="2" maxlength="300" placeholder="ឧ. បោកដោយទឹកត្រជាក់ ហើយហាលក្នុងម្លប់ ដើម្បីរក្សាពណ៌ឲ្យបានយូរ · ទុកទទេ = ប្រើអត្ថបទស្វ័យប្រវត្តិតាមប្រភេទទំនិញ">${esc(p.care || "")}</textarea>
         <div class="ad-three">
           <label>តម្លៃ ៛<input class="ad-input" data-f="price" type="number" inputmode="numeric" value="${p.price}" /></label>
           <label>បញ្ចុះ ៛<input class="ad-input" data-f="sale" type="number" inputmode="numeric" value="${adminData.sale[n] || ""}" placeholder="—" /></label>
@@ -1273,6 +1299,10 @@ function flashSaved() {
     if (df >= 0) return [df > 0 ? `បង់គ្រប់ (លើស ${money(df)})` : "បង់គ្រប់", "#3F7D5C"];
     return [`បង់មិនទាន់គ្រប់ · ខ្វះ ${money(-df)}`, "#B8213F"];
   }
+  // សងប្រាក់ភ្ញៀវ៖ ការកម្មង់ដែលបានបង់ ហើយត្រូវបោះបង់ (refund_status = pending → done)
+  const refundBox = (o) => o.refund_status === "pending"
+    ? `<div class="od-box" style="border:2px solid #C62828;background:#FFF4F4"><div style="font-weight:700;color:#C62828">${ic("refund", 18)} ត្រូវសងប្រាក់ភ្ញៀវ ${money(o.refund_amount || o.paid_amount || o.price)}</div><div style="font-size:13px;margin:4px 0">អ្នកបង់: ${e2(o.payer_name || o.customer_name || "-")} · ទូរស័ព្ទ: ${e2(o.phone || "-")}${o.pay_ref ? " · យោង: " + e2(o.pay_ref) : ""}</div><button class="od-sm" data-refund="1" type="button" style="display:inline-flex;align-items:center;gap:6px">${ic("check", 16)} សងរួចហើយ</button></div>`
+    : o.refund_status === "done" ? `<div class="od-box" style="color:#3F7D5C;font-weight:600">${ic("check", 16)} បានសងប្រាក់ ${money(o.refund_amount || 0)} ជូនភ្ញៀវរួចហើយ</div>` : "";
   function payBox(o) {
     if (o.pay_method !== "qr") return "";
     const [t, c] = payState(o), short = o.paid_amount != null && o.paid_amount < (o.price || 0);
@@ -1285,16 +1315,17 @@ function flashSaved() {
     if (bd) { bd.hidden = !nNew; bd.textContent = nNew; }
     $("od-stats").innerHTML = `<div class="od-stat"><b>${nNew}</b><span>ថ្មី</span></div><div class="od-stat"><b>${td.length}</b><span>ថ្ងៃនេះ</span></div><div class="od-stat"><b>${money(td.reduce((s, o) => s + (o.price || 0), 0))}</b><span>សរុបថ្ងៃនេះ</span></div>`;
     $("od-rev").innerHTML = revBox();
-    $("od-chips").innerHTML = [["all", "ទាំងអស់", orders.filter((o) => o.status !== "cancel").length], ...Object.entries(ST).map(([k, v]) => [k, v, orders.filter((o) => o.status === k).length])].map(([k, v, c]) => `<button class="od-sm${flt === k ? " on" : ""}" data-f="${k}" type="button">${v} (${c})</button>`).join("");
-    const rows = orders.filter((o) => flt === "all" ? o.status !== "cancel" : o.status === flt);
+    $("od-chips").innerHTML = [["all", "ទាំងអស់", orders.filter((o) => o.status !== "cancel" || o.refund_status === "pending").length], ...Object.entries(ST).map(([k, v]) => [k, v, orders.filter((o) => o.status === k).length])].map(([k, v, c]) => `<button class="od-sm${flt === k ? " on" : ""}" data-f="${k}" type="button">${v} (${c})</button>`).join("");
+    const rows = orders.filter((o) => flt === "all" ? (o.status !== "cancel" || o.refund_status === "pending") : o.status === flt);
     $("od-list").innerHTML = rows.length ? rows.map((o) => `<div class="od-card ${e2(o.status)}" data-id="${o.id}">
       <div class="od-top"><div class="od-name">${e2(o.product)}${o.size ? " · " + e2(o.size) : ""}</div><div class="od-time">${when(o.created_at)}</div></div>
       <div class="od-meta"><span class="od-price">${money(o.price)}</span> · #${e2(o.product_no)}${o.order_code ? " · <b>" + e2(o.order_code) + "</b>" : ""}${o.received_at ? ' <b style="color:#3F7D5C">· អតិថិជនបានទទួលទំនិញហើយ</b>' : ""}${o.paid_at ? ' <b style="color:#3F7D5C">· បានបង់ប្រាក់រួច (KHQR)</b>' : (o.pay_method === "qr" ? ' <b style="color:#B8213F">· រង់ចាំការបង់ប្រាក់</b>' : "")}${o.pay_method ? " · " + (o.pay_method === "qr" ? "បង់ឥឡូវ" : "បង់ពេលទទួល") : ""}<br>
         ${Array.isArray(o.items) && o.items.length ? o.items.map((it) => "• " + e2(it.name) + (it.size ? " · " + e2(it.size) : "") + " ×" + (Number(it.qty) || 0) + " — " + money((Number(it.price) || 0) * (Number(it.qty) || 0))).join("<br>") + "<br>" : ""}${o.coupon ? "" + e2(o.coupon) + " −" + money(o.discount) + "<br>" : ""}${o.customer_name ? "" + e2(o.customer_name) + " (គណនី)<br>" : ""}<a href="tel:${e2(String(o.phone).replace(/[^\d+]/g, ""))}">${e2(o.phone)}</a><br>${o.location ? "" + e2(o.location) + "<br>" : ""}${/^https?:\/\//.test(o.map_link || "") ? `<a href="${e2(o.map_link)}" target="_blank" rel="noopener">បើក Google Map</a>` : ""}</div>
+      ${refundBox(o)}
       ${payBox(o)}
       <div class="od-box"><div class="od-row"><input data-courier value="${e2(o.courier)}" placeholder="ក្រុមហ៊ុនដឹក"><input data-trackno value="${e2(o.courier_no)}" placeholder="លេខតាមដាន"></div>
         <div class="od-row" style="margin-top:6px"><input data-note value="${e2(o.tracking_note)}" placeholder="ដឹកដល់ណាហើយ?"><button class="od-sm" data-savetrack="1" type="button">រក្សា</button></div>
-        <div class="od-row" style="margin-top:6px;align-items:center;gap:8px"><button class="od-sm" data-pp="1" type="button">📷 ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ</button><input type="file" accept="image/*" data-ppfile hidden>${o.parcel_photo ? `<img src="${e2(o.parcel_photo)}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px"><button class="od-sm" data-ppdel="1" type="button">លុប</button>` : ""}</div></div>
+        <div class="od-row" style="margin-top:6px;align-items:center;gap:8px"><button class="od-sm" data-pp="1" type="button" style="display:inline-flex;align-items:center;gap:6px">${ic("camera", 16)} ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ</button><input type="file" accept="image/*" data-ppfile hidden>${o.parcel_photo ? `<img src="${e2(o.parcel_photo)}" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px"><button class="od-sm" data-ppdel="1" type="button">លុប</button>` : ""}</div></div>
       <div class="od-acts"><button class="od-sm" data-inv="1" type="button">វិក្កយបត្រ</button>${o.receipt_url ? `<button class="od-sm" data-rc="${e2(o.receipt_url)}" type="button" style="border-color:#3F7D5C;color:#3F7D5C">មើលបង្កាន់ដៃ</button>` : ""}${Object.entries(ST).filter(([k]) => k !== o.status).map(([k, v]) => `<button class="od-sm" data-s="${k}" type="button">${v}</button>`).join("")}<button class="od-sm" data-del="1" type="button" style="color:#B8213F">លុប</button></div>
     </div>`).join("") : `<div class="od-empty">មិនទាន់មានការបញ្ជាទិញ</div>`;
   }
@@ -1395,7 +1426,7 @@ btn.disabled=false;btn.textContent=t;}).catch(function(e){alert("បង្កើ
   window.odInit = function () {
     const root = $("od-root"); if (!root) return;
     if (!sbOn()) { root.innerHTML = `<div class="od-empty">មិនទាន់ភ្ជាប់ Supabase</div>`; return; }
-    root.innerHTML = `<div class="od-stats" id="od-stats"></div><div id="od-rev"></div><button type="button" class="ad-linkbtn" id="od-csv" style="margin:2px 0 10px">⬇ នាំចេញការកម្មង់ (Excel/CSV)</button><div class="od-chips" id="od-chips"></div><div id="od-list"><div class="od-empty">កំពុងទាញ...</div></div>`;
+    root.innerHTML = `<div class="od-stats" id="od-stats"></div><div id="od-rev"></div><button type="button" class="ad-linkbtn" id="od-csv" style="margin:2px 0 10px;display:inline-flex;align-items:center;gap:6px">${ic("download", 16)} នាំចេញការកម្មង់ (Excel/CSV)</button><div class="od-chips" id="od-chips"></div><div id="od-list"><div class="od-empty">កំពុងទាញ...</div></div>`;
     ready = true; odLoad(); clearInterval(timer); timer = setInterval(() => { if (!document.hidden) odLoad(); }, 30000);
     $("od-list").addEventListener("change", async (e) => {      // ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ
       const f = e.target.closest("[data-ppfile]"); if (!f || !f.files[0]) return;
@@ -1409,10 +1440,10 @@ btn.disabled=false;btn.textContent=t;}).catch(function(e){alert("បង្កើ
         let tg = false; try { await api("rpc/notify_parcel_photo", { method: "POST", body: JSON.stringify({ p_order: Number(id) }) }); tg = true; } catch (x) {}
         draw();
         const nb = $("od-list").querySelector(`.od-card[data-id="${id}"] [data-pp]`);
-        if (nb) { nb.textContent = tg ? "✓ ផ្ញើរួច (ក្នុងគេហទំព័រ + Telegram)" : "✓ ផ្ញើរួច (ក្នុងគេហទំព័រ)"; setTimeout(() => { nb.textContent = "📷 ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ"; }, 3000); }
+        if (nb) { nb.textContent = tg ? "✓ ផ្ញើរួច (ក្នុងគេហទំព័រ + Telegram)" : "✓ ផ្ញើរួច (ក្នុងគេហទំព័រ)"; setTimeout(() => { nb.innerHTML = ic("camera", 16) + " ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ"; }, 3000); }
       } catch (err) {
         alert("ផ្ញើរូបមិនបាន (" + (err && err.message) + ")។ សូម run parcel_photo.sql ក្នុង Supabase ជាមុនសិន ហើយពិនិត្យអ៊ីនធឺណិត");
-        btn.disabled = false; btn.textContent = "📷 ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ";
+        btn.disabled = false; btn.innerHTML = ic("camera", 16) + " ផ្ញើរូបអីវ៉ាន់ទៅភ្ញៀវ";
       }
     });
     $("od-csv").onclick = () => {
@@ -1439,6 +1470,12 @@ btn.disabled=false;btn.textContent=t;}).catch(function(e){alert("បង្កើ
       const id = card.dataset.id, o = orders.find((x) => String(x.id) === id), g = (s) => card.querySelector(s).value.trim();
       try {
         if (b.dataset.inv) { odInvoice(o); return; }
+        if (b.dataset.refund) {
+          if (!confirm("បានសងប្រាក់ " + money(o.refund_amount || o.price) + " ទៅភ្ញៀវរួចហើយមែនទេ?")) return;
+          const at = new Date().toISOString();
+          await api(`orders?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ refund_status: "done", refunded_at: at }) });
+          o.refund_status = "done"; o.refunded_at = at; draw(); return;
+        }
         if (b.dataset.pp) { card.querySelector("[data-ppfile]").click(); return; }
         if (b.dataset.ppdel) {
           if (!confirm("លុបរូបអីវ៉ាន់ចេញពីការកម្មង់នេះ?")) return;
@@ -1547,6 +1584,10 @@ function openAdminPanel() {
         <div class="ad-imgrow"><span class="ad-logo-prev" id="ad-logo-prev"></span>
           <label class="ad-btn" style="cursor:pointer"><input type="file" id="ad-logo-file" accept="image/*" hidden />ដាក់រូប Logo</label>
           <button type="button" class="ad-btn" id="ad-logo-clear">លុបរូប</button></div></div>
+      <div class="ad-field">រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម · ទទេ = ពណ៌ gradient)
+        <div class="ad-imgrow"><span class="ad-logo-prev" id="ad-cover-prev" style="border-radius:12px;width:84px"></span>
+          <label class="ad-btn" style="cursor:pointer"><input type="file" id="ad-cover-file" accept="image/*" hidden />ដាក់រូបផ្ទាំងខាងក្រោយ</label>
+          <button type="button" class="ad-btn" id="ad-cover-clear">លុបរូប</button></div></div>
       <div class="ad-field">រូបរបារលើ (រង្វង់ខាងឆ្វេងលើនៃគេហទំព័រ)
         <div class="ad-imgrow"><span class="ad-logo-prev" id="ad-header-prev"></span>
           <label class="ad-btn" style="cursor:pointer"><input type="file" id="ad-header-file" accept="image/*" hidden />ដាក់រូបរបារលើ</label>
@@ -1562,12 +1603,12 @@ function openAdminPanel() {
     </div>
 
     ${SHOP_ID === 1 ? `<div class="ad-panel" data-tab="tools" style="display:none">
-      <div class="ad-card" style="padding:14px 16px;margin:0 0 12px"><div class="ad-label" style="margin:0 0 6px">✨ ចលនា (Animation) លើគេហទំព័រ</div>
+      <div class="ad-card" style="padding:14px 16px;margin:0 0 12px"><div class="ad-label" style="margin:0 0 6px">ចលនា (Animation) លើគេហទំព័រ</div>
       <label class="ad-check"><input type="checkbox" data-s="animOn" ${settings.animOn === false ? "" : "checked"}> បើកចលនាទាំងអស់ (បិទនេះ = គ្មានចលនាសោះ)</label>
       <label class="ad-check"><input type="checkbox" data-s="animCards" ${settings.animCards === false ? "" : "checked"}> កាតទំនិញលេចឡើងពេលរមូល</label>
       <label class="ad-check"><input type="checkbox" data-s="animFx" ${settings.animFx === false ? "" : "checked"}> ចលនាតុបតែង (ផ្គរ, ពន្លឺ HOT DEAL, បេះដូង, ម៉ោង)</label>
       </div>
-      <div class="ad-card" style="padding:14px 16px;margin:0 0 12px"><div class="ad-label" style="margin:0 0 6px">🛠️ ថែរក្សាគេហទំព័រ (Maintenance)</div>
+      <div class="ad-card" style="padding:14px 16px;margin:0 0 12px"><div class="ad-label" style="margin:0 0 6px">ថែរក្សាគេហទំព័រ (Maintenance)</div>
       <label class="ad-check"><input type="checkbox" data-s="maintOn" ${settings.maintOn === true ? "checked" : ""}> បើកការថែរក្សា (អតិថិជនឃើញទំព័រ «កំពុងថែរក្សា» ហើយទិញមិនបាន)</label>
       <label class="ad-field">ចំណងជើង<input class="ad-input" data-s="maintTitle" value="${esc(settings.maintTitle || "")}" placeholder="កំពុងថែរក្សាគេហទំព័រ" /></label>
       <label class="ad-field">សារប្រាប់អតិថិជន<textarea class="ad-input" data-s="maintMsg" rows="3" placeholder="យើងកំពុងធ្វើបច្ចុប្បន្នភាព សូមអរគុណសម្រាប់ការអត់ធ្មត់។">${esc(settings.maintMsg || "")}</textarea></label>
@@ -1615,6 +1656,7 @@ function openAdminPanel() {
     </div>` : ""}
     <div class="ad-panel" data-tab="shop" style="display:none">
       ${SHOP_ID === 1 ? NT_HTML : ""}
+      <label class="ad-field">ថែរក្សា (អត្ថបទលំនាំដើមសម្រាប់ទំនិញទាំងអស់ · ទំនិញណាមួយអាចកែផ្ទាល់ខ្លួនបាន)<textarea class="ad-input" data-s="care" rows="2" style="min-height:64px" maxlength="300" placeholder="ទុកទទេ = ប្រើអត្ថបទតាមប្រភេទទំនិញ">${esc(settings.care || "")}</textarea></label>
       <label class="ad-field">ពិពណ៌នាហាង (បង្ហាញក្នុងទំព័រហាង)<textarea class="ad-input" data-s="about" rows="3" style="min-height:84px">${esc(settings.about || "")}</textarea></label>
       <label class="ad-field">លេខទូរស័ព្ទ<input class="ad-input" data-s="phone" inputmode="tel" value="${esc(settings.phone)}" /></label>
       <label class="ad-field">Username Telegram (គ្មាន @)<input class="ad-input" data-s="telegram" value="${esc(settings.telegram)}" /></label>
@@ -1731,6 +1773,7 @@ function openAdminPanel() {
       if (f === "place") { const ci = row.querySelector('[data-f="colors"]'); if (ci) { ci.value = adColors(p.place).join(", "); const cc = row.querySelector(".ad-cchips"); if (cc) cc.innerHTML = adClrChips(p.place, n); } const r = adSizeRange(p.place); row.querySelector('[data-f="sizeFrom"]').value = r[0]; row.querySelector('[data-f="sizeTo"]').value = r[1]; }
     }
     else if (f === "desc") p.desc = el.value.trim().slice(0, 600);
+    else if (f === "care") p.care = el.value.trim().slice(0, 300);
     else if (f === "price") { p.price = Math.max(0, Math.round(Number(el.value) || 0)); }
     else if (f === "stock") {
       const prevStock = adminData.stock[n];
@@ -1948,9 +1991,11 @@ function openAdminPanel() {
       else { el.style.backgroundImage = ""; el.textContent = letter; }
     });
     const hp = document.getElementById("ad-header-prev");
-    if (hp) { if (settings.headerImg) { hp.textContent = ""; hp.style.backgroundImage = `url("${settings.headerImg}")`; hp.style.backgroundSize = "cover"; hp.style.backgroundPosition = "center"; } else { hp.style.backgroundImage = ""; hp.textContent = "\u{1F3E0}"; } }
+    if (hp) { if (settings.headerImg) { hp.textContent = ""; hp.style.backgroundImage = `url("${settings.headerImg}")`; hp.style.backgroundSize = "cover"; hp.style.backgroundPosition = "center"; } else { hp.style.backgroundImage = ""; hp.textContent = ""; } }
+    const cp = document.getElementById("ad-cover-prev");
+    if (cp) { if (settings.coverImg) { cp.style.backgroundImage = `url("${settings.coverImg}")`; cp.style.backgroundSize = "cover"; cp.style.backgroundPosition = "center"; } else { cp.style.backgroundImage = ""; } }
     const op = document.getElementById("ad-owner-prev"), tl = document.querySelector("#admin-app > .ad-top .ad-logo");
-    if (op) { if (settings.ownerImg) { op.textContent = ""; op.style.backgroundImage = `url("${settings.ownerImg}")`; op.style.backgroundSize = "cover"; op.style.backgroundPosition = "center"; } else { op.style.backgroundImage = ""; op.textContent = "\u{1F464}"; } }
+    if (op) { if (settings.ownerImg) { op.textContent = ""; op.style.backgroundImage = `url("${settings.ownerImg}")`; op.style.backgroundSize = "cover"; op.style.backgroundPosition = "center"; } else { op.style.backgroundImage = ""; op.textContent = ""; } }
     { const ow = document.getElementById("ad-top-owner"); if (ow) ow.remove();
     }
     const h1 = document.querySelector("#admin-app > .ad-top h1"); if (h1) h1.textContent = nm || "Admin";
@@ -1982,6 +2027,8 @@ function openAdminPanel() {
   document.getElementById("ad-logo-clear").addEventListener("click", () => { adminData.settings.logoImg = ""; commitSetting("logoImg"); });
   document.getElementById("ad-header-file").addEventListener("change", (e) => { imgSetting(e.target.files[0], "headerImg", 256, "header.jpg"); e.target.value = ""; });
   document.getElementById("ad-header-clear").addEventListener("click", () => { adminData.settings.headerImg = ""; commitSetting("headerImg"); });
+  document.getElementById("ad-cover-file").addEventListener("change", (e) => { imgSetting(e.target.files[0], "coverImg", 1400, "cover.jpg"); e.target.value = ""; });
+  document.getElementById("ad-cover-clear").addEventListener("click", () => { adminData.settings.coverImg = ""; commitSetting("coverImg"); });
   { const pl = document.getElementById("pf-logo"), px = document.getElementById("pf-logo-x");
     if (pl) pl.addEventListener("click", () => document.getElementById("ad-logo-file").click());
     if (px) px.addEventListener("click", () => document.getElementById("ad-logo-clear").click()); }

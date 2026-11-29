@@ -1934,7 +1934,7 @@ body{line-height:1.65}
 .card .fav-btn:active svg,.card .fav-btn:active i{transform:scale(1.3)}
 /* Empty states */
 .empty-cat{background:#fff;margin:12px;padding:40px 24px!important;border-radius:22px;text-align:center;color:#888888!important;box-shadow:0 3px 14px rgba(120,30,10,.07);grid-column:1/-1;line-height:1.8}
-.empty-cat::before{content:"🛍️";display:block;font-size:44px;margin-bottom:10px}
+.empty-cat::before{content:"";display:block;width:56px;height:56px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 24 24' fill='none' stroke='%23C9B8B2' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8h14l-1 12H6L5 8Z'/%3E%3Cpath d='M9 8V6.5a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E") center/contain no-repeat}
 /* Detail polish */
 .dt-photo{border-radius:0 0 28px 28px!important;overflow:hidden}
 .dt-perks{padding:6px 14px!important;list-style:none}
@@ -2297,6 +2297,83 @@ html body .shopstrip, html body .dt-seller { display: none !important; }</style>
 .kq-mark{position:absolute;left:50%;top:50%;width:41px;height:41px;margin:-24.5px 0 0 -24.5px;border-radius:50%;background:#fff;border:4px solid #fff;box-sizing:content-box;overflow:hidden}
 .kq-mark svg,.kq-mark img{width:100%;height:100%;display:block}
 </style>
+<style id="lb-style">
+/* ===== Linkbio · ទំព័រតំណស្អាត (ប្រើពណ៌ --sp ដូចរបារខាងលើ) ===== */
+.wrap > header, .wrap > .perks, .wrap > .promo { display: none !important; }
+.lb { max-width: 540px; margin: 0 auto 6px; position: relative; }
+.lb-cover.has-img { background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; }
+.lb-cover.has-img::before, .lb-cover.has-img::after { display: none; }
+.lb-cover { height: 150px; border-radius: 0 0 38px 38px; position: relative; overflow: hidden;
+  background: linear-gradient(155deg, #FF8A4C 0%, #F53D2D 52%, #D73211 100%); }
+.lb-cover::before { content: ""; position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(circle at 12% 28%, rgba(255,255,255,.55) 0 3px, transparent 4px) 0 0/34px 34px,
+              radial-gradient(circle at 70% 62%, rgba(255,255,255,.35) 0 2px, transparent 3px) 0 0/26px 26px; }
+.lb-cover::after { content: ""; position: absolute; width: 240px; height: 240px; right: -60px; top: -110px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.38), transparent 68%); }
+.lb-card { margin: -74px 14px 0; padding: 0 4px 18px; text-align: center; position: relative; }
+.lb-avw { position: relative; width: 124px; height: 124px; margin: 0 auto 12px; }
+.lb-av { width: 124px; height: 124px; border-radius: 50%; padding: 0; border: 5px solid #fff; background: var(--sp, #EE4D2D) center/cover no-repeat;
+  box-shadow: 0 0 0 3px rgba(238,77,45,.22), 0 14px 30px rgba(215,50,17,.3); color: #fff; display: flex; align-items: center; justify-content: center; font: 800 48px/1 Georgia, serif; overflow: hidden; }
+.lb-ok { position: absolute; right: 4px; bottom: 6px; width: 30px; height: 30px; border-radius: 50%; background: #1DA1F2; border: 3px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center; font: 700 15px/1 Arial, sans-serif; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+.lb-name { margin: 2px 0 6px; font-size: 27px; font-weight: 900; letter-spacing: .2px; color: #1f1a1c; }
+.lb-bio { margin: 0 auto 14px; max-width: 380px; font-size: 14.5px; line-height: 1.65; color: #6d6064; }
+.lb-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.lb-stat { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: #fff; border: 1px solid #F3DDD6; font-size: 12.5px; font-weight: 700; color: #6a3a2f; box-shadow: 0 2px 8px rgba(215,50,17,.07); }
+.lb-soc { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
+.lb-soc a { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none;
+  box-shadow: 0 8px 18px rgba(0,0,0,.18); transition: transform .18s ease; }
+.lb-soc a:active { transform: scale(.9); }
+.lb-soc a.tg { background: linear-gradient(135deg, #37BBFE, #229ED9); }
+.lb-soc a.ms { background: linear-gradient(135deg, #A334FA, #0084FF); }
+.lb-soc a.tl { background: linear-gradient(135deg, #4CD97B, #1DA85A); }
+.lb-soc svg { width: 24px; height: 24px; fill: currentColor; }
+.lb-h { display: flex; align-items: center; gap: 10px; margin: 0 4px 12px; color: #9a8a85; font-size: 12px; font-weight: 700; letter-spacing: .8px; }
+.lb-h::before, .lb-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #E7D5CF, transparent); }
+.lb-links { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.lb-link { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 11px 16px 11px 11px; border-radius: 22px; background: #fff; border: 1px solid #F3E4DE; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(80,30,10,.07); color: #231c1e; font: inherit; cursor: pointer; text-decoration: none; transition: transform .16s ease, box-shadow .16s ease; }
+.lb-link:active { transform: scale(.975); box-shadow: 0 2px 8px rgba(80,30,10,.1); }
+.sv { display: inline-block; vertical-align: -4px; flex: none; }
+.lb-stat .sv { vertical-align: -3px; color: var(--sp, #EE4D2D); }
+.lb-link .ic { color: var(--tc, #EE4D2D); width: 50px; height: 50px; border-radius: 16px; background: var(--tile, #FEEEEA); display: flex; align-items: center; justify-content: center; font-size: 24px; flex: none; }
+.lb-link .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.lb-link .tx b { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.lb-link .tx small { font-size: 12px; color: #8c7d78; font-weight: 500; min-height: 14px; }
+.lb-link .go { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #FEEEEA; color: var(--sp, #EE4D2D); display: flex; align-items: center; justify-content: center; font: 800 18px/1 Arial, sans-serif; }
+.lb-link.main { background: linear-gradient(135deg, #FF7A3D, #EE4D2D 55%, #D73211); border-color: transparent; color: #fff; box-shadow: 0 12px 26px rgba(238,77,45,.38); }
+.lb-link.main .ic { background: rgba(255,255,255,.22); color: #fff; }
+.lb-link.main .tx small { color: rgba(255,255,255,.88); }
+.lb-link.main .go { background: rgba(255,255,255,.25); color: #fff; }
+.lb-link.main::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: lbShine 3.6s ease-in-out infinite; }
+@keyframes lbShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@keyframes lbUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lb-card > *, .lb-links > * { animation: lbUp .5s cubic-bezier(.2,.8,.2,1) both; }
+.lb-card > :nth-child(2) { animation-delay: .04s; } .lb-card > :nth-child(3) { animation-delay: .08s; } .lb-card > :nth-child(4) { animation-delay: .12s; }
+.lb-card > :nth-child(5) { animation-delay: .16s; } .lb-card > :nth-child(6) { animation-delay: .2s; }
+.lb-links > :nth-child(1) { animation-delay: .24s; } .lb-links > :nth-child(2) { animation-delay: .29s; } .lb-links > :nth-child(3) { animation-delay: .34s; } .lb-links > :nth-child(4) { animation-delay: .39s; }
+.lb-links > :nth-child(5) { animation-delay: .44s; } .lb-links > :nth-child(6) { animation-delay: .49s; } .lb-links > :nth-child(7) { animation-delay: .54s; } .lb-links > :nth-child(8) { animation-delay: .59s; }
+.no-anim .lb *, .no-reveal .lb * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .lb *, .lb *::after { animation: none !important; } }
+@media (min-width: 700px) { .lb-cover { border-radius: 0 0 46px 46px; } }
+</style>
+<style id="lb-tools-style">
+/* ស្វែងរក + ប្រភេទទំនិញ ផ្លាស់មកនៅក្រោមផ្ទាំងព័ត៌មានហាង (មុនបញ្ជីទំនិញ) */
+html body .topbar .tb-row { grid-template-columns: 1fr auto !important; grid-template-areas: "brand actions" !important; padding: 10px 14px !important; }
+@media (max-width: 640px) { html body .topbar .tb-row { grid-template-columns: 1fr !important; grid-template-areas: "brand" !important; } }
+html body #lb-tools { position: relative; max-width: 540px; margin: 4px auto 10px; padding: 6px 14px 2px; }
+html body #lb-tools .tb-search { display: block; width: 100%; max-width: none; height: auto !important; min-height: 0 !important; position: relative; margin: 0; }
+html body #lb-tools .tb-search input { width: 100%; height: 50px; border-radius: 18px !important; border: 1px solid #F3DDD6 !important; padding: 0 16px 0 46px !important; font-size: 15px !important;
+  color: #231c1e; box-shadow: 0 6px 16px rgba(80,30,10,.07) !important; box-sizing: border-box;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23EE4D2D' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5L21 21'/%3E%3C/svg%3E") no-repeat 15px center !important; }
+html body #lb-tools .tb-search input:focus { outline: none; border-color: #EE4D2D !important; box-shadow: 0 0 0 4px rgba(238,77,45,.14), 0 6px 16px rgba(80,30,10,.07) !important; }
+html body #lb-tools .catnav { display: flex !important; gap: 8px !important; background: transparent !important; padding: 12px 0 6px !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; overflow-x: auto; scrollbar-width: none; }
+html body #lb-tools .catnav::-webkit-scrollbar { display: none; }
+html body #lb-tools .catnav button { flex: none; background: #fff !important; color: #5b4a46 !important; border: 1px solid #F3DDD6 !important; border-radius: 999px !important; padding: 9px 17px !important; margin: 0 !important;
+  font-size: 14px !important; font-weight: 700 !important; white-space: nowrap; box-shadow: 0 3px 10px rgba(80,30,10,.06); }
+html body #lb-tools .catnav button.sale { color: #D73211 !important; }
+html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7A3D, #EE4D2D) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 6px 14px rgba(238,77,45,.32); }
+</style>
 </head>
 <body>
   <div class="announce" id="announce"><span id="announce-text"></span></div>
@@ -2312,7 +2389,7 @@ html body .shopstrip, html body .dt-seller { display: none !important; }</style>
       <a id="tb-fav" href="#" aria-label="ចូលចិត្ត"><i class="fa-regular fa-heart"></i></a>
       <a id="tb-cart" href="#" aria-label="កន្ត្រកទំនិញ" style="position:relative"><i class="fa-solid fa-cart-shopping"></i><b class="cbadge" id="cart-badge" hidden></b></a>
       <a id="tb-track" href="#" aria-label="ការកម្មង់របស់ខ្ញុំ" title="ការកម្មង់របស់ខ្ញុំ"><i class="fa-solid fa-bag-shopping"></i></a>
-      <a id="tb-call" href="tel:0968782682" aria-label="ហៅទូរស័ព្ទ"><i class="fa-solid fa-phone"></i></a>
+      
       <a id="tb-tg" href="https://t.me/theapanha04042004" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
       <a id="tb-msg" href="https://www.facebook.com/share/1MQPrStX8p/?mibextid=wwXIfr" target="_blank" rel="noopener" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
     </div>
@@ -2320,6 +2397,17 @@ html body .shopstrip, html body .dt-seller { display: none !important; }</style>
     <nav class="catnav" id="catnav" aria-label="ប្រភេទទំនិញ"></nav>
   </div>
   <div class="wrap">
+    <section class="lb" id="lb" aria-label="ព័ត៌មានហាង">
+      <div class="lb-cover"></div>
+      <div class="lb-card">
+        <div class="lb-avw"><div class="lb-av" id="lb-av"></div><span class="lb-ok" title="ហាងផ្លូវការ"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+        <h1 class="lb-name" id="lb-name"></h1>
+        <p class="lb-bio" id="lb-bio"></p>
+        <div class="lb-stats" id="lb-stats"></div>
+        <div class="lb-soc" id="lb-soc"></div>
+        <div class="lb-links" id="lb-links"></div>
+      </div>
+    </section>
     <section class="promo" id="promo" aria-label="ផ្សព្វផ្សាយ">
       <div class="promo-track" id="promo-track"></div>
       <button class="promo-nav prev" id="promo-prev" type="button" aria-label="មុន"><i class="fa-solid fa-chevron-left"></i></button>
@@ -2336,7 +2424,7 @@ html body .shopstrip, html body .dt-seller { display: none !important; }</style>
     <div class="perks" aria-label="ការបម្រើសេវា">
       <div><i class="fa-solid fa-hand-holding-dollar"></i><span><b>បង់ប្រាក់ពេលទទួល</b><small>មិនបាច់បង់មុន</small></span></div>
       <div><i class="fa-solid fa-truck-fast"></i><span><b>តាមដានការដឹកជញ្ជូន</b><small>មើលស្ថានភាពបានគ្រប់ពេល</small></span></div>
-      <div><i class="fa-regular fa-comments"></i><span><b>សួរហាងបានភ្លាមៗ</b><small>Telegram · Messenger · ទូរស័ព្ទ</small></span></div>
+      <div><i class="fa-regular fa-comments"></i><span><b>សួរហាងបានភ្លាមៗ</b><small>Telegram · Messenger</small></span></div>
     </div>
     <div class="marquee"><div class="track" id="mq-track"><span>THEA FASHION</span><i>✦</i><span>NEW COLLECTION</span><i>✦</i><span>ខោអាវទាន់សម័យ</span><i>✦</i><span>THEA FASHION</span><i>✦</i><span>NEW COLLECTION</span><i>✦</i><span>ខោអាវទាន់សម័យ</span><i>✦</i><span>THEA FASHION</span><i>✦</i><span>NEW COLLECTION</span><i>✦</i><span>ខោអាវទាន់សម័យ</span><i>✦</i><span>THEA FASHION</span><i>✦</i><span>NEW COLLECTION</span><i>✦</i><span>ខោអាវទាន់សម័យ</span><i>✦</i></div></div>
     <section class="shopstrip" id="shopstrip" aria-label="ហាង"><h3>ហាងទាំងអស់</h3><div class="ss-row" id="ss-row"></div></section>
@@ -2765,6 +2853,27 @@ const PRODUCTS = [
 const MANUAL_SALE = {};   // បញ្ចុះតម្លៃដោយដៃ { លេខទំនិញ: តម្លៃថ្មី } (ទទេ = ជ្រើសស្វ័យប្រវត្តិ)
 const HIDDEN = [];        // លេខទំនិញដែលលាក់
 const STOCK = {};         // ស្តុក { លេខទំនិញ: ចំនួននៅសល់ } (0 = អស់ស្តុក, គ្មានក្នុងបញ្ជី = គ្មានកំណត់)
+// រូបតំណាង SVG (ជំនួសអេម៉ូជី)
+const ICONS = {
+  bag: '<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  flame: '<path d="M12 3s5 3.6 5 9a5 5 0 0 1-10 0c0-2 1-3.6 2-4.6 0 2 1 3 2 3 0-2-.4-4 1-7.4Z"/>',
+  shirt: '<path d="M8 4 3.5 7l2 3.2L8 9v11h8V9l2.5 1.2 2-3.2L16 4c-.5 1.6-2 2.4-4 2.4S8.5 5.6 8 4Z"/>',
+  pants: '<path d="M7 3h10l1 18h-4.4L12 11l-1.6 10H6L7 3Z"/><path d="M7.2 7h9.6"/>',
+  dress: '<path d="M9.5 3h5l-.8 5L19 21H5l5.3-13-.8-5Z"/><path d="M10 8h4"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16v4M17 18h4"/>',
+  handbag: '<rect x="4" y="9" width="16" height="11" rx="2.5"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/>',
+  box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  refund: '<path d="M3 8h16a2 2 0 0 1 2 2v9H5a2 2 0 0 1-2-2V8Z"/><path d="M3 8l3.5-4H17v4M16 14.5h2.5"/>',
+  reorder: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9.5 3h5"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4l2-2Z"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4V8Z"/><circle cx="12" cy="13" r="3.5"/>',
+  download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  truck: '<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+};
+const ic = (n, s = 20) => `<svg class="sv" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
 const SETTINGS = {        // ការកំណត់រចនា និងហាង
   care: "បោកដោយទឹកត្រជាក់ ហើយហាលក្នុងម្លប់ ដើម្បីរក្សាពណ៌ឲ្យបានយូរ",   // ថែរក្សា (អត្ថបទលំនាំដើមសម្រាប់ទំនិញទាំងអស់ · កែបានក្នុង admin)
   name: "Thea Fashion",
@@ -2785,6 +2894,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   logoText: "",            // អក្សរ Logo (ទទេ = អក្សរដំបូងនៃឈ្មោះហាង)
   ownerImg: "",
   logoImg: "",             // រូប Logo (URL)
+  coverImg: "",            // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
   showTimer: 1,            // 1 = បង្ហាញម៉ោងរាប់ថយក្រោយបញ្ចុះតម្លៃ
   requireLogin: 0,         // 1 = ភ្ញៀវត្រូវចូលគណនីមុនទិញ
   statsUrl: "",             // URL របស់ Worker ស្ថិតិ (ទទេ = មិនប្រើ)
@@ -3398,7 +3508,7 @@ async function showQr(code, P) {
     const cdEl = $c("kq-cd"), deadline = Date.now() + (life ? Math.min(60000, life - 1500) : 60000);
     const tick = async () => {
       const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      cdEl.textContent = "⏱ " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); cdEl.style.color = left <= 10 ? "#C62828" : "#555";
+      cdEl.innerHTML = ic("clock", 18) + " " + Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0"); cdEl.style.color = left <= 10 ? "#C62828" : "#555";
       if (left > 0) return;
       stopQr();
       try { const st = await kqPost({ action: "status", order_code: code }); if (st.paid) { finish(); return; } } catch (e) {}
@@ -3779,13 +3889,13 @@ async function loadMine() {
     const t = await cToken();
     const r = await fetch(`${SB_URL}/rest/v1/orders?select=*&user_id=eq.${CU.sess.uid}&order=created_at.desc&limit=30`, { headers: { apikey: SB_KEY, Authorization: "Bearer " + t }, cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    const allRows = (await r.json()).filter((o) => o.status !== "cancel"); MINE_ALL = allRows; osRender(allRows);   // មិនបង្ហាញការកម្មង់ដែលបានបោះបង់
+    const allRows = (await r.json()).filter((o) => o.status !== "cancel" || o.refund_status === "pending"); MINE_ALL = allRows; osRender(allRows);   // មិនបង្ហាញការកម្មង់ដែលបានបោះបង់
     const rows = mineF ? allRows.filter((o) => o.status === mineF) : allRows;
     box.innerHTML = rows.length ? rows.map((o) => {
       const k = STEPS.findIndex((s) => s[0] === o.status), d = new Date(o.created_at).toLocaleDateString("en-GB", { timeZone: "Asia/Phnom_Penh", day: "2-digit", month: "short" });
       const prog = o.status === "cancel" ? `<div style="color:#B8213F;font-weight:700">បានបោះបង់</div>` : `<div class="mo-prog">${STEPS.map((s, n) => `<span class="${n <= k ? "on" : ""}"><i></i>${s[1]}</span>`).join("")}</div>`;
       return `<div class="mo"><b>${esc(o.product)}${o.size ? " · " + esc(o.size) : ""}</b><div class="mo-s">${formatRiel(o.price || 0)} · ${d}${o.order_code ? " · " + esc(o.order_code) : ""}</div>${prog}
-        ${o.tracking_note ? `${esc(o.tracking_note)}<br>` : ""}${o.courier_no ? `${esc(o.courier || "")} <b>${esc(o.courier_no)}</b> <button type="button" class="of-btn" data-copy="${esc(o.courier_no)}" style="flex:none;padding:3px 9px">ចម្លង</button>` : ""}${o.status === "done" ? `<div style="margin-top:8px"><button type="button" class="of-btn" data-re="${esc(o.id)}" style="flex:none;padding:6px 14px">🔁 កម្មង់ម្តងទៀត</button></div>` : ""}${o.parcel_photo ? `<div style="margin-top:8px;display:flex;align-items:center;gap:10px"><img src="${esc(o.parcel_photo)}" alt="" data-ppz="${esc(o.parcel_photo)}" style="width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer"><span style="font-size:13px">📦 រូបអីវ៉ាន់ពីហាង<br><small style="color:#8a8a8a">ចុចលើរូបដើម្បីពង្រីក</small></span></div>` : ""}${isPaid(o) ? `<div style="margin-top:8px"><button type="button" class="of-btn" data-inv="${esc(o.id)}" style="flex:none;padding:6px 14px">🧾 វិក្កយបត្រ (បានបង់រួច)</button></div>` : ""}</div>`;
+        ${o.tracking_note ? `${esc(o.tracking_note)}<br>` : ""}${o.courier_no ? `${esc(o.courier || "")} <b>${esc(o.courier_no)}</b> <button type="button" class="of-btn" data-copy="${esc(o.courier_no)}" style="flex:none;padding:3px 9px">ចម្លង</button>` : ""}${o.refund_status === "pending" ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF4F4;color:#C62828;font-weight:600">${ic("refund", 16)} ហាងនឹងសងប្រាក់ ${Number(o.refund_amount || o.price || 0).toLocaleString("en-US")} ៛ ជូនអ្នកវិញ</div>` : o.refund_status === "done" ? `<div style="margin-top:8px;color:#3F7D5C;font-weight:600">${ic("check", 16)} ហាងបានសងប្រាក់ជូនអ្នករួចហើយ</div>` : ""}${o.status === "done" ? `<div style="margin-top:8px"><button type="button" class="of-btn" data-re="${esc(o.id)}" style="flex:none;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">${ic("reorder", 16)} កម្មង់ម្តងទៀត</button></div>` : ""}${o.parcel_photo ? `<div style="margin-top:8px;display:flex;align-items:center;gap:10px"><img src="${esc(o.parcel_photo)}" alt="" data-ppz="${esc(o.parcel_photo)}" style="width:72px;height:72px;object-fit:cover;border-radius:12px;cursor:pointer"><span style="font-size:13px">${ic("box", 16)} រូបអីវ៉ាន់ពីហាង<br><small style="color:#8a8a8a">ចុចលើរូបដើម្បីពង្រីក</small></span></div>` : ""}${isPaid(o) ? `<div style="margin-top:8px"><button type="button" class="of-btn" data-inv="${esc(o.id)}" style="flex:none;padding:6px 14px;display:inline-flex;align-items:center;gap:6px">${ic("receipt", 16)} វិក្កយបត្រ (បានបង់រួច)</button></div>` : ""}</div>`;
     }).join("") : `<div class="of-hint">${mineF ? "គ្មានការកម្មង់ក្នុងស្ថានភាពនេះ" : "មិនទាន់មានការកម្មង់"}</div>`;
   } catch (e) { box.innerHTML = `<div class="of-hint">ទាញទិន្នន័យមិនបាន សូមចូលម្តងទៀត</div>`; }
 }
@@ -4451,6 +4561,62 @@ function applyTheme(hex) {
   r.setProperty("--clay-light", rgbToHex(mixRgb(rgb, [255, 255, 255], 0.18)));
   r.setProperty("--clay-rgb", rgb.join(","));
 }
+// រចនាបថ Linkbio៖ រូបតំណាង ឈ្មោះ ពិពណ៌នា ប៊ូតុងទំនាក់ទំនង និងប៊ូតុងតំណ (ចុចចូលប្រភេទទំនិញ)
+(function moveTools() {   // ផ្លាស់ ស្វែងរក + ប្រភេទទំនិញ ពីរបារខាងលើ មកក្រោមផ្ទាំងព័ត៌មានហាង
+  const lb = document.getElementById("lb"), sr = document.querySelector(".topbar .tb-search"), cn = document.getElementById("catnav");
+  if (!lb || !sr || !cn) return;
+  const box = document.createElement("div"); box.id = "lb-tools"; box.appendChild(sr); box.appendChild(cn);
+  lb.insertAdjacentElement("afterend", box);
+  const sync = () => document.documentElement.style.setProperty("--tbh", ((document.getElementById("topbar") || {}).offsetHeight || 56) + "px");
+  sync(); window.addEventListener("resize", sync); setTimeout(sync, 700);
+})();
+const LB_LINKS = [   // [target, រូបតំណាង, ចំណងជើង, ពណ៌ផ្ទៃរូប, ប៊ូតុងមេ, ពណ៌រូប]
+  ["all", "bag", "ទិញទំនិញទាំងអស់", "", 1, ""]];   // ប្រភេទទំនិញនីមួយៗ ចុចតាមប៊ូតុងប្រភេទនៅខាងក្រោម
+function renderLinkbio() {
+  const S = settings, root = document.getElementById("lb"); if (!root) return;
+  const av = document.getElementById("lb-av"), img = S.logoImg || S.ownerImg || S.headerImg;
+  if (img) { av.textContent = ""; av.style.backgroundImage = `url("${String(img).replace(/"/g, "%22")}")`; }
+  else { av.style.backgroundImage = ""; av.textContent = (String(S.logoText || "").trim()[0] || String(S.name).trim()[0] || "T").toUpperCase(); }
+  const cv = root.querySelector(".lb-cover");
+  if (cv) {   // រូបផ្ទាំងខាងក្រោយ (បើគ្មាន ប្រើពណ៌ gradient)
+    if (S.coverImg) { cv.style.backgroundImage = `linear-gradient(180deg, rgba(0,0,0,.12), rgba(0,0,0,.26)), url("${String(S.coverImg).replace(/"/g, "%22")}")`; cv.classList.add("has-img"); }
+    else { cv.style.backgroundImage = ""; cv.classList.remove("has-img"); }
+  }
+  document.getElementById("lb-name").textContent = S.name;
+  document.getElementById("lb-bio").textContent = S.tagline || "";
+  const tg = "https://t.me/" + (tgBot || String(S.telegram).replace(/^@/, ""));
+  const ico = {
+    tg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 2.6 11.7c-.9.4-.9 1 0 1.2l4.9 1.5 1.9 5.8c.2.6.4.7.9.4l2.7-2.2 4.9 3.6c.9.5 1.5.2 1.7-.8l3.3-15.6c.3-1.2-.5-1.8-1.5-1.3Zm-3.1 3.3-8.7 7.9-.3 3.6-1.5-4.9 10.5-6.6Z"/></svg>',
+    msg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.2 2 11.4c0 2.9 1.4 5.5 3.7 7.2V22l3.4-1.9c.9.3 1.9.4 2.9.4 5.5 0 10-4.2 10-9.4S17.5 2 12 2Zm1 12.6-2.5-2.6-4.9 2.7 5.4-5.7 2.6 2.6 4.8-2.7-5.4 5.7Z"/></svg>',
+  };
+  document.getElementById("lb-soc").innerHTML =
+    `<a class="tg" href="${esc(tg)}" target="_blank" rel="noopener" aria-label="Telegram">${ico.tg}</a>` +
+    (S.messenger ? `<a class="ms" href="${esc(S.messenger)}" target="_blank" rel="noopener" aria-label="Messenger">${ico.msg}</a>` : "");
+  document.getElementById("lb-links").innerHTML = LB_LINKS.map(([t, e, label, tile, main, col]) =>
+    `<button type="button" class="lb-link${main ? " main" : ""}" data-t="${t}"${tile ? ` style="--tile:${tile};--tc:${col}"` : ""}><span class="ic">${ic(e, 24)}</span>` +
+    `<span class="tx"><b>${esc(label)}</b><small data-c="${t}"></small></span><span class="go">›</span></button>`).join("");
+  lbCounts();
+}
+// ចំនួនទំនិញក្នុងប្រភេទនីមួយៗ (ធ្វើបច្ចុប្បន្នភាពរាល់ពេលបញ្ជីទំនិញផ្លាស់ប្តូរ)
+function lbCounts() {
+  const box = document.getElementById("lb-links"); if (!box || typeof hiddenSet !== "function") return;
+  try {
+    const hid = hiddenSet(), list = PRODUCTS.map((_, i) => itemAt(i)).filter((p) => !hid.has(p.idx + 1));
+    const c = { all: list.length, sale: list.filter((p) => saleOf(p) > 0).length };
+    list.forEach((p) => { const k = catOf(p); c[k] = (c[k] || 0) + 1; });
+    const set = (t, txt) => { const el = box.querySelector(`[data-c="${t}"]`); if (el) el.textContent = txt; };
+    set("all", c.all ? `ទំនិញថ្មីៗ ${c.all} មុខ` : "");
+    set("sale", c.sale ? `បញ្ចុះតម្លៃ ${c.sale} មុខ` : "មិនទាន់មានបញ្ចុះតម្លៃ");
+    ["top", "bottom", "dress", "set", "acc"].forEach((t) => set(t, c[t] ? `${c[t]} មុខ` : "មិនទាន់មាន"));
+    const st = document.getElementById("lb-stats");
+    if (st) st.innerHTML = `<span class="lb-stat">${ic("bag", 15)} ${c.all} ទំនិញ</span>` + (c.sale ? `<span class="lb-stat">${ic("flame", 15)} ${c.sale} បញ្ចុះតម្លៃ</span>` : "") + `<span class="lb-stat">${ic("truck", 15)} តាមដានការដឹក</span>`;
+  } catch (e) {}
+}
+document.getElementById("lb-links").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-t]"); if (!b) return;
+  bannerAction({ target: b.dataset.t });
+});
+{ const _render = render; render = function () { const r = _render.apply(this, arguments); lbCounts(); return r; }; }
 function applySettings() {
   const S = settings;
   const setText = (sel, t) => { const el = document.querySelector(sel); if (el) el.textContent = t; };
@@ -4474,12 +4640,12 @@ function applySettings() {
     else {
       if (!m) { m = document.createElement("div"); m.id = "maint-overlay"; document.body.appendChild(m); }
       const q = (x) => String(x || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-      if (adminOn) { m.className = "preview"; m.textContent = "\u{1F6E0} កំពុងបើកការថែរក្សា — មានតែអ្នកជាម្ចាស់ហាងឃើញគេហទំព័រនេះ"; root.remove("is-maint"); }
+      if (adminOn) { m.className = "preview"; m.textContent = "កំពុងបើកការថែរក្សា — មានតែអ្នកជាម្ចាស់ហាងឃើញគេហទំព័រនេះ"; root.remove("is-maint"); }
       else {
         m.className = "";
-        m.innerHTML = '<div class="mt-box"><div class="mt-ic">\u{1F6E0}</div><h2>' + q(S.maintTitle || "កំពុងថែរក្សាគេហទំព័រ") + '</h2><p>' + q(S.maintMsg || "យើងកំពុងធ្វើបច្ចុប្បន្នភាព សូមអរគុណសម្រាប់ការអត់ធ្មត់។") + '</p>'
-          + (S.maintTime ? '<div class="mt-time">\u23F0 ' + q(S.maintTime) + '</div>' : "")
-          + (S.phone ? '<a class="mt-call" href="tel:' + q(S.phone) + '">ទូរស័ព្ទទៅហាង ' + q(S.phone) + '</a>' : "") + '</div>';
+        m.innerHTML = '<div class="mt-box"><div class="mt-ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg></div><h2>' + q(S.maintTitle || "កំពុងថែរក្សាគេហទំព័រ") + '</h2><p>' + q(S.maintMsg || "យើងកំពុងធ្វើបច្ចុប្បន្នភាព សូមអរគុណសម្រាប់ការអត់ធ្មត់។") + '</p>'
+          + (S.maintTime ? '<div class="mt-time">' + q(S.maintTime) + '</div>' : "")
+          + '</div>';
         root.add("is-maint");
       }
     } }
@@ -4488,9 +4654,6 @@ function applySettings() {
   setText("#flash-title", S.flashTitle);
   setText("#flash-sub", `ប្តូរទំនិញថ្មី រៀងរាល់ ${S.saleHours} ម៉ោង · ម៉ោងកម្ពុជា`);
   setText("#ft-thanks", S.thanks);
-  const digits = String(S.phone).replace(/\s+/g, "");
-  ["tb-call", "ft-call"].forEach((id) => { const a = document.getElementById(id); if (a) a.href = "tel:" + digits; });
-  setText("#ft-phone-text", digits.replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2 $3"));
   const tg = "https://t.me/" + (tgBot || String(S.telegram).replace(/^@/, ""));
   ["tb-tg", "ft-tg"].forEach((id) => { const a = document.getElementById(id); if (a) a.href = tg; });
   ["tb-msg", "ft-msg"].forEach((id) => { const a = document.getElementById(id); if (a) a.href = S.messenger; });
@@ -4501,6 +4664,7 @@ function applySettings() {
   const pr = document.getElementById("promo"); if (pr) pr.style.display = S.showPromo === false ? "none" : "";
   document.getElementById("flash").style.display = (S.showFlash && Object.keys(SALE).length) ? "" : "none";
   applyTheme(S.accent);
+  renderLinkbio();
 }
 
 applySettings();
@@ -4602,7 +4766,7 @@ function openAsk(id, pre) {
   asked.dataset.id = s.id; document.getElementById("ask-title").textContent = "សួរម្ចាស់ហាង · " + s.name;
   tx.value = pre || "";
   const tg = String(s.telegram || "").trim().replace(/^@/, "").replace(/^https?:\/\/t\.me\//, ""), ph = String(s.phone || "").replace(/\s+/g, "");
-  box.innerHTML = (tg ? `<a class="tg" data-k="tg" href="#">ផ្ញើតាម Telegram</a>` : "") + (s.messenger ? `<a class="ms" data-k="ms" href="#">ផ្ញើតាម Messenger</a>` : "") + (ph ? `<a data-k="call" href="tel:${esc(ph)}">ទូរស័ព្ទទៅហាង</a>` : "");
+  box.innerHTML = (tg ? `<a class="tg" data-k="tg" href="#">ផ្ញើតាម Telegram</a>` : "") + (s.messenger ? `<a class="ms" data-k="ms" href="#">ផ្ញើតាម Messenger</a>` : "");
   if (!box.innerHTML) box.innerHTML = `<div class="of-hint">ហាងនេះមិនទាន់ដាក់ព័ត៌មានទំនាក់ទំនងទេ</div>`;
   asked.classList.add("open");
 }
@@ -4842,7 +5006,7 @@ window.addEventListener("storage", (e) => { if (e.key === "adminImages" && admin
     if(shown||document.getElementById("maint-overlay")&&!document.getElementById("maint-overlay").classList.contains("preview"))return; shown=true;
     var nm=(document.querySelector(".brand")||{}).textContent||"Thea Fashion";
     var b=document.createElement("div");b.id="pwa-banner";
-    var note=deferred?"បន្ថែមទៅអេក្រង់ដើម ប្រើបានលឿនដូចកម្មវិធី":(safari?"ចុច ⬆️ (ចែករំលែក) ក្នុង Safari រួចជ្រើស «Add to Home Screen»":"សូមបើកគេហទំព័រនេះក្នុង Safari រួចចុច ⬆️ → «Add to Home Screen»");
+    var note=deferred?"បន្ថែមទៅអេក្រង់ដើម ប្រើបានលឿនដូចកម្មវិធី":(safari?"ចុចប៊ូតុងចែករំលែក ក្នុង Safari រួចជ្រើស «Add to Home Screen»":"សូមបើកគេហទំព័រនេះក្នុង Safari រួចចុចប៊ូតុងចែករំលែក → «Add to Home Screen»");
     b.innerHTML='<img src="apple-touch-icon.png" alt=""><div class="pw-t"><b>ដំឡើង '+q(nm)+'</b>'+note+'</div>'+(deferred?'<button type="button" class="pw-go">ដំឡើង</button>':"")+'<button type="button" class="pw-x" aria-label="បិទ">&times;</button>';
     document.body.appendChild(b);
     b.querySelector(".pw-x").addEventListener("click",function(){hide(true)});
@@ -4878,7 +5042,7 @@ window.addEventListener("storage", (e) => { if (e.key === "adminImages" && admin
 <script>
 /* ប៊ូតុងទាក់ទងលឿន: អានតំណពីរូបតំណាង Telegram / ទូរស័ព្ទ / Messenger ដែលមានស្រាប់លើរបារលើ */
 (function(){
-  var items=[["tb-call","f-call","fa-solid fa-phone","ទូរស័ព្ទ"],["tb-tg","f-tg","fa-brands fa-telegram","Telegram"],["tb-msg","f-msg","fa-brands fa-facebook-messenger","Messenger"]];
+  var items=[["tb-tg","f-tg","fa-brands fa-telegram","Telegram"],["tb-msg","f-msg","fa-brands fa-facebook-messenger","Messenger"]];
   function build(){
     if(document.getElementById("fab"))return;
     var list=items.map(function(x){return '<a class="fab-item '+x[1]+'" data-src="'+x[0]+'" href="#" target="_blank" rel="noopener"><b>'+x[3]+'</b><i class="'+x[2]+'"></i></a>'}).join("");
@@ -5005,7 +5169,7 @@ window.addEventListener("storage", (e) => { if (e.key === "adminImages" && admin
     b.addEventListener("click",function(){toggle(+b.dataset.i)});
     return b;
   }
-  function label(b,on){b.classList.toggle("on",on);b.dataset.on=on?"1":"";b.textContent=on?"✓ នឹងជូនដំណឹងអ្នកពេលទំនិញមក (ចុចដើម្បីបោះបង់)":"🔔 ជូនដំណឹងខ្ញុំពេលមានទំនិញ"}
+  function label(b,on){b.classList.toggle("on",on);b.dataset.on=on?"1":"";b.textContent=on?"✓ នឹងជូនដំណឹងអ្នកពេលទំនិញមក (ចុចដើម្បីបោះបង់)":"ជូនដំណឹងខ្ញុំពេលមានទំនិញ"}
   async function update(i){
     var b=btn(); if(!b)return; b.dataset.i=i;
     var out=false; try{out=(typeof stockOf==="function")&&stockOf(i)===0}catch(e){}
@@ -5032,7 +5196,7 @@ window.addEventListener("storage", (e) => { if (e.key === "adminImages" && admin
       if(!items.length)return;
       var old=document.getElementById("restock-card"); if(old)old.remove();
       var c=document.createElement("div"); c.id="restock-card";
-      c.innerHTML='<button type="button" class="rc-x" aria-label="បិទ">&times;</button><b>🔔 ទំនិញដែលអ្នករង់ចាំ មកវិញហើយ!</b><div class="rc-row">'+items.map(function(t){return '<button type="button" class="rc-chip" data-i="'+t.i+'">'+String(t.name).replace(/[&<>"]/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]})+'</button>'}).join("")+'</div>';
+      c.innerHTML='<button type="button" class="rc-x" aria-label="បិទ">&times;</button><b>ទំនិញដែលអ្នករង់ចាំ មកវិញហើយ!</b><div class="rc-row">'+items.map(function(t){return '<button type="button" class="rc-chip" data-i="'+t.i+'">'+String(t.name).replace(/[&<>"]/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]})+'</button>'}).join("")+'</div>';
       document.body.appendChild(c);
       c.addEventListener("click",function(e){
         if(e.target.closest(".rc-x")){c.remove();return}
