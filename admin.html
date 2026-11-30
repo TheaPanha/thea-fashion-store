@@ -676,7 +676,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   care: "បោកដោយទឹកត្រជាក់ ហើយហាលក្នុងម្លប់ ដើម្បីរក្សាពណ៌ឲ្យបានយូរ",   // ថែរក្សា (អត្ថបទលំនាំដើមសម្រាប់ទំនិញទាំងអស់ · កែបានក្នុង admin)
   name: "Thea Fashion",
   eyebrow: "NEW COLLECTION · ខោអាវទាន់សម័យ",
-  tagline: "ខោអាវស្អាតៗ ទាន់សម័យ គ្រប់ទំហំ សម្រាប់ជាប់ចិត្តអ្នកគ្រប់ថ្ងៃ",
+  tagline: "លក់អីគ្រប់មុខ",
   marquee: "THEA FASHION|NEW COLLECTION|ខោអាវទាន់សម័យ",
   flashTitle: "បញ្ចុះតម្លៃពិសេសថ្ងៃនេះ",
   thanks: "សូមអរគុណដែលគាំទ្រហាងរបស់យើង ",
@@ -694,6 +694,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   ownerImg: "",
   headerImg: "",
   coverImg: "",          // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
+  msgAfterOrder: true,   // បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច
   headerName: "",
   adminImg: "",
   showTimer: 1,
@@ -1661,6 +1662,8 @@ function openAdminPanel() {
       <label class="ad-field">លេខទូរស័ព្ទ<input class="ad-input" data-s="phone" inputmode="tel" value="${esc(settings.phone)}" /></label>
       <label class="ad-field">Username Telegram (គ្មាន @)<input class="ad-input" data-s="telegram" value="${esc(settings.telegram)}" /></label>
       <label class="ad-field">តំណ Messenger / Facebook<input class="ad-input" data-s="messenger" value="${esc(settings.messenger)}" /></label>
+      <div class="ad-hint" style="font-size:12px;margin:-2px 0 8px">ដើម្បីបើកការសន្ទនា Messenger ផ្ទាល់ សូមដាក់តំណ <b>m.me/ឈ្មោះ Page</b> (ឧ. https://m.me/theafashion)។ តំណ facebook.com ធម្មតា នឹងបើកតែទំព័រ Page។</div>
+      <label class="ad-check"><input type="checkbox" data-s="msgAfterOrder" ${settings.msgAfterOrder === false ? "" : "checked"}> បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយភ្ញៀវកម្មង់រួច (ជាមួយសារសង្ខេបការកម្មង់)</label>
       <label class="ad-field">ចំណងជើងខ្សែបញ្ចុះតម្លៃ<input class="ad-input" data-s="flashTitle" value="${esc(settings.flashTitle)}" /></label>
       <label class="ad-field">ចំនួនទំនិញបញ្ចុះក្នុងមួយរង្វង់<input class="ad-input" data-s="saleCount" data-num="1" type="number" min="1" max="${PRODUCTS.length}" inputmode="numeric" value="${settings.saleCount}" /></label>
       <label class="ad-field">ម៉ោងរាប់ថយក្រោយបញ្ចុះតម្លៃ

@@ -2361,7 +2361,7 @@ html body .shopstrip, html body .dt-seller { display: none !important; }</style>
 /* ស្វែងរក + ប្រភេទទំនិញ ផ្លាស់មកនៅក្រោមផ្ទាំងព័ត៌មានហាង (មុនបញ្ជីទំនិញ) */
 html body .topbar .tb-row { grid-template-columns: 1fr auto !important; grid-template-areas: "brand actions" !important; padding: 10px 14px !important; }
 @media (max-width: 640px) { html body .topbar .tb-row { grid-template-columns: 1fr !important; grid-template-areas: "brand" !important; } }
-html body #lb-tools { position: relative; max-width: 540px; margin: 4px auto 10px; padding: 6px 14px 2px; }
+html body #lb-tools { scroll-margin-top: 72px; position: relative; max-width: 540px; margin: 4px auto 10px; padding: 6px 14px 2px; }
 html body #lb-tools .tb-search { display: block; width: 100%; max-width: none; height: auto !important; min-height: 0 !important; position: relative; margin: 0; }
 html body #lb-tools .tb-search input { width: 100%; height: 50px; border-radius: 18px !important; border: 1px solid #F3DDD6 !important; padding: 0 16px 0 46px !important; font-size: 15px !important;
   color: #231c1e; box-shadow: 0 6px 16px rgba(80,30,10,.07) !important; box-sizing: border-box;
@@ -2369,6 +2369,11 @@ html body #lb-tools .tb-search input { width: 100%; height: 50px; border-radius:
 html body #lb-tools .tb-search input:focus { outline: none; border-color: #EE4D2D !important; box-shadow: 0 0 0 4px rgba(238,77,45,.14), 0 6px 16px rgba(80,30,10,.07) !important; }
 html body #lb-tools .catnav { display: flex !important; gap: 8px !important; background: transparent !important; padding: 12px 0 6px !important; margin: 0 !important; border: 0 !important; box-shadow: none !important; overflow-x: auto; scrollbar-width: none; }
 html body #lb-tools .catnav::-webkit-scrollbar { display: none; }
+/* លាក់ចំណងជើង "ខោអាវផ្សេងទៀត" និងចំនួនទំនិញ (ទុកតែប៊ូតុងតម្រៀប) */
+html body .section-head #all-title, html body .section-head #count, html body .section-head .line { display: none !important; }
+/* លាក់ប្រអប់តម្រៀប និងតម្រង (បញ្ចុះតម្លៃ · មានស្តុក · តម្លៃពី · ដល់) — ទុក #all-products ជាចំណុចរមូល */
+html body .section-head { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; border: 0 !important; }
+html body .section-head #sort, html body #fbar { display: none !important; }
 html body #lb-tools .catnav button { flex: none; background: #fff !important; color: #5b4a46 !important; border: 1px solid #F3DDD6 !important; border-radius: 999px !important; padding: 9px 17px !important; margin: 0 !important;
   font-size: 14px !important; font-weight: 700 !important; white-space: nowrap; box-shadow: 0 3px 10px rgba(80,30,10,.06); }
 html body #lb-tools .catnav button.sale { color: #D73211 !important; }
@@ -2580,6 +2585,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div style="margin-top:6px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3F7D5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></div>
       <h3 style="margin:6px 0 6px">បានទទួលការកម្មង់ហើយ</h3>
       <p class="of-hint" style="margin-bottom:14px">សូមអរគុណ! យើងនឹងទំនាក់ទំនងអ្នកតាមលេខទូរស័ព្ទ ដើម្បីបញ្ជាក់ និងដឹកជញ្ជូនទំនិញ។</p>
+      <div id="done-msg" style="display:none;margin-bottom:12px"></div>
       <button class="sheet-cancel" id="done-ok" type="button">បិទ</button>
     </div>
   </div>
@@ -2589,6 +2595,8 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div class="sheet-handle"></div>
       <h3 id="au-title" style="margin:6px 0 2px">ចូលគណនី</h3>
       <p class="of-hint" id="au-sub"></p>
+      <button type="button" class="of-btn" id="au-facebook" style="display:none;width:100%;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:15px;margin-bottom:10px;background:#1877F2;border-color:#1877F2;color:#fff">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2.4H6.9v3.3h2.9V22h3.7Z"/></svg> ចូលតាម Facebook</button>
       <button type="button" class="of-btn" id="au-telegram" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:15px;margin-bottom:10px;background:#229ED9;border-color:#229ED9;color:#fff">
         <i class="fa-brands fa-telegram" style="font-size:18px"></i> Telegram</button>
       <div class="of-hint" id="au-err" style="color:#B8213F;text-align:center"></div>
@@ -2878,7 +2886,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   care: "បោកដោយទឹកត្រជាក់ ហើយហាលក្នុងម្លប់ ដើម្បីរក្សាពណ៌ឲ្យបានយូរ",   // ថែរក្សា (អត្ថបទលំនាំដើមសម្រាប់ទំនិញទាំងអស់ · កែបានក្នុង admin)
   name: "Thea Fashion",
   eyebrow: "NEW COLLECTION · ខោអាវទាន់សម័យ",
-  tagline: "ខោអាវស្អាតៗ ទាន់សម័យ គ្រប់ទំហំ សម្រាប់ជាប់ចិត្តអ្នកគ្រប់ថ្ងៃ",
+  tagline: "លក់អីគ្រប់មុខ",
   marquee: "THEA FASHION|NEW COLLECTION|ខោអាវទាន់សម័យ",
   flashTitle: "បញ្ចុះតម្លៃពិសេសថ្ងៃនេះ",
   thanks: "សូមអរគុណដែលគាំទ្រហាងរបស់យើង",
@@ -2895,6 +2903,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   ownerImg: "",
   logoImg: "",             // រូប Logo (URL)
   coverImg: "",            // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
+  msgAfterOrder: true,     // បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច
   showTimer: 1,            // 1 = បង្ហាញម៉ោងរាប់ថយក្រោយបញ្ចុះតម្លៃ
   requireLogin: 0,         // 1 = ភ្ញៀវត្រូវចូលគណនីមុនទិញ
   statsUrl: "",             // URL របស់ Worker ស្ថិតិ (ទទេ = មិនប្រើ)
@@ -3163,9 +3172,36 @@ function copyText(t, el) {
   try { navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {}
   if (el) { const o = el.textContent; el.textContent = "ចម្លងហើយ ✓"; setTimeout(() => { el.textContent = o; }, 1500); }
 }
-function orderDone(btn, code, phone) {
+// បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច ជាមួយសារសង្ខេបការកម្មង់ (ចម្លងទុកក្នុង clipboard ផងដែរ)
+let msgTimer = 0;
+function msgSummary(code, P) {
+  const lines = P.items.map((i) => `- ${i.name}${i.size ? " (" + i.size + ")" : ""} x${i.qty} = ${formatRiel(i.price * i.qty)}`);
+  const total = Math.max(0, (P.sub || 0) - (P.disc || 0));
+  return `សួស្តី ខ្ញុំទើបកម្មង់ទំនិញ\nលេខកូដ: ${code || "-"}\n${lines.join("\n")}\nសរុប: ${formatRiel(total)}\nទូរស័ព្ទ: ${P.contact.phone}\nទីតាំង: ${P.contact.loc}`;
+}
+function stopAutoMessenger() { clearTimeout(msgTimer); msgTimer = 0; }
+function autoMessenger(code, P) {
+  stopAutoMessenger();
+  const box = document.getElementById("done-msg"); if (box) { box.style.display = "none"; box.innerHTML = ""; }
+  const link = String(settings.messenger || "").trim();
+  if (!box || !link || settings.msgAfterOrder === false || !P || !P.items) return;
+  const text = msgSummary(code, P);
+  const url = /(^|\/\/)m\.me\//i.test(link) ? link + (link.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(text) : link;
+  try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+  box.style.display = "";
+  box.innerHTML = `<p class="of-hint" style="margin:0 0 8px">កំពុងបើក Messenger ក្នុង <b id="done-cd">3</b> វិនាទី · សារការកម្មង់ត្រូវបានចម្លង ប្រសិនបើមិនបង្ហាញ សូមបិទភ្ជាប់ (Paste)</p>` +
+    `<a class="sheet-confirm" href="${esc(url)}" style="display:block;text-decoration:none;text-align:center">បើក Messenger ឥឡូវ</a>`;
+  let n = 3;
+  const tick = () => {
+    const c = document.getElementById("done-cd"); if (c) c.textContent = n;
+    if (n-- <= 0) { stopAutoMessenger(); window.location.href = url; } else msgTimer = setTimeout(tick, 1000);
+  };
+  tick();
+}
+function orderDone(btn, code, phone, P) {
   if (code) { lastOrder = { code, phone }; try { localStorage.setItem("lastOrder", JSON.stringify(lastOrder)); } catch (e) {} }
   document.getElementById("donesheet").classList.add("open");
+  autoMessenger(code, P);
   if (!btn) return;
   const orig = btn.innerHTML;
   btn.classList.add("added");
@@ -3356,10 +3392,10 @@ sheetConfirm.addEventListener("click", async () => {
   closeSizeSheet();
   if (P.cart) { cart = []; saveCart(); cartCoupon = null; renderCartUI(); }
   if (P.pay === "qr" && code) { payMode = "cod"; showQr(code, P); return; }
-  orderDone(P.btn, code, P.contact.phone);
+  orderDone(P.btn, code, P.contact.phone, P);
 });
-document.getElementById("done-ok").addEventListener("click", () => document.getElementById("donesheet").classList.remove("open"));
-document.getElementById("donesheet").addEventListener("click", (e) => { if (e.target.id === "donesheet") e.target.classList.remove("open"); });
+document.getElementById("done-ok").addEventListener("click", () => { stopAutoMessenger(); document.getElementById("donesheet").classList.remove("open"); });
+document.getElementById("donesheet").addEventListener("click", (e) => { if (e.target.id === "donesheet") { stopAutoMessenger(); e.target.classList.remove("open"); } });
 const $t = (id) => document.getElementById(id);
 const STEPS = [["new", "បានទទួលការកម្មង់"], ["contacted", "កំពុងរៀបចំ"], ["shipping", "កំពុងដឹកជញ្ជូន"], ["done", "ដឹកដល់ហើយ"]];
 // ការតាមដានការដឹកជញ្ជូន ត្រូវចូលគណនីសិន
@@ -3445,7 +3481,7 @@ async function showQr(code, P) {
   $c("kq-cd").textContent = ""; stopCd();
   sheetEl.classList.add("open"); closeSizeSheet();
   lastOrder = { code, phone: P.contact.phone }; try { localStorage.setItem("lastOrder", JSON.stringify(lastOrder)); } catch (e) {}
-  const finish = () => { stopQr(); sheetEl.classList.remove("open"); orderDone(null, code, P.contact.phone); };
+  const finish = () => { stopQr(); sheetEl.classList.remove("open"); orderDone(null, code, P.contact.phone, P); };
   paidBtn.onclick = async () => { try { await kqPost({ action: "claim", order_code: code }); } catch (e) {} finish(); };
   // បោះបង់ការកម្មង់ដែលមិនទាន់បង់ ហើយសងស្តុក (server ពិនិត្យថាមិនទាន់បង់ពិតមុននឹងបោះបង់) · ត្រឡប់ true បើបានបោះបង់
   const cancelUnpaid = async () => {
@@ -3753,8 +3789,17 @@ async function cToken() {
 }
 function openAuth(mode, sub) {
   $c("au-title").textContent = "ចូលគណនី";
-  $c("au-sub").textContent = sub || "ចូលគណនីតាម Telegram ដើម្បីតាមដានការកម្មង់ និងទទួលដំណឹង";
-  $c("au-err").textContent = ""; $c("authsheet").classList.add("open"); tgPrep().catch(() => {});
+  $c("au-sub").textContent = sub || "ចូលគណនីតាម Facebook ឬ Telegram ដើម្បីតាមដានការកម្មង់ និងទទួលដំណឹង";
+  $c("au-err").textContent = ""; $c("authsheet").classList.add("open"); tgPrep().catch(() => {}); fbCheck();
+}
+// បង្ហាញប៊ូតុង Facebook លុះត្រាតែបានបើក Facebook ក្នុង Supabase (Authentication → Providers)
+let fbOn = null;
+async function fbCheck() {
+  const b = document.getElementById("au-facebook"); if (!b) return;
+  try {
+    if (fbOn === null) { const r = await fetch(`${SB_URL}/auth/v1/settings`, { headers: { apikey: SB_KEY } }); const j = await r.json(); fbOn = !!(j && j.external && j.external.facebook); }
+  } catch (e) { fbOn = false; }
+  b.style.display = fbOn ? "flex" : "none";
 }
 function oauth(provider) {
   try { sessionStorage.setItem("authResume", afterAuth === openCheckout ? "cart" : (afterAuth && afterAuth.ord ? "ord" : "")); } catch (e) {}
@@ -3790,6 +3835,7 @@ async function tgStart(link) {
   } catch (e) { er.textContent = "មិនអាចតភ្ជាប់ Telegram បានទេ"; }
 }
 $c("au-telegram").onclick = () => tgStart(false);
+$c("au-facebook").onclick = () => oauth("facebook");
 $c("tg-link").onclick = () => tgStart(true);
 async function tgStatus() {
   const st = $c("tg-st"), b = $c("tg-link"); if (!st || !CU.sess) return;
@@ -4471,7 +4517,7 @@ function bannerAction(b) {
   query = "";
   const se = document.getElementById("search"); if (se) se.value = "";
   renderCatNav(); render();
-  const el = document.getElementById(activeCat === "all" ? "products" : "all-products");
+  const el = document.getElementById("lb-tools") || document.getElementById(activeCat === "all" ? "products" : "all-products");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 let promoIdx = 0, promoPause = false, promoTimer = null, promoResume;
