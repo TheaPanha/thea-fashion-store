@@ -2595,8 +2595,6 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div class="sheet-handle"></div>
       <h3 id="au-title" style="margin:6px 0 2px">ចូលគណនី</h3>
       <p class="of-hint" id="au-sub"></p>
-      <button type="button" class="of-btn" id="au-facebook" style="display:none;width:100%;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:15px;margin-bottom:10px;background:#1877F2;border-color:#1877F2;color:#fff">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v2.4H6.9v3.3h2.9V22h3.7Z"/></svg> ចូលតាម Facebook</button>
       <button type="button" class="of-btn" id="au-telegram" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:15px;margin-bottom:10px;background:#229ED9;border-color:#229ED9;color:#fff">
         <i class="fa-brands fa-telegram" style="font-size:18px"></i> Telegram</button>
       <div class="of-hint" id="au-err" style="color:#B8213F;text-align:center"></div>
@@ -2904,6 +2902,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   logoImg: "",             // រូប Logo (URL)
   coverImg: "",            // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
   msgAfterOrder: true,     // បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច
+  msgPageSend: false,      // Page ផ្ញើសារការកម្មង់ឲ្យភ្ញៀវដោយស្វ័យប្រវត្តិ (ត្រូវមាន webhook fb-messenger)
   showTimer: 1,            // 1 = បង្ហាញម៉ោងរាប់ថយក្រោយបញ្ចុះតម្លៃ
   requireLogin: 0,         // 1 = ភ្ញៀវត្រូវចូលគណនីមុនទិញ
   statsUrl: "",             // URL របស់ Worker ស្ថិតិ (ទទេ = មិនប្រើ)
@@ -3185,11 +3184,14 @@ function autoMessenger(code, P) {
   const box = document.getElementById("done-msg"); if (box) { box.style.display = "none"; box.innerHTML = ""; }
   const link = String(settings.messenger || "").trim();
   if (!box || !link || settings.msgAfterOrder === false || !P || !P.items) return;
+  const isMe = /(^|\/\/)m\.me\//i.test(link), sep = link.includes("?") ? "&" : "?";
+  const auto = isMe && settings.msgPageSend === true && code;   // Page ផ្ញើសារឲ្យដោយស្វ័យប្រវត្តិ (ref = លេខកូដការកម្មង់)
   const text = msgSummary(code, P);
-  const url = /(^|\/\/)m\.me\//i.test(link) ? link + (link.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(text) : link;
-  try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {}
+  const url = auto ? link + sep + "ref=" + encodeURIComponent(code) : isMe ? link + sep + "text=" + encodeURIComponent(text) : link;
+  if (!auto) { try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {} }
   box.style.display = "";
-  box.innerHTML = `<p class="of-hint" style="margin:0 0 8px">កំពុងបើក Messenger ក្នុង <b id="done-cd">3</b> វិនាទី · សារការកម្មង់ត្រូវបានចម្លង ប្រសិនបើមិនបង្ហាញ សូមបិទភ្ជាប់ (Paste)</p>` +
+  box.innerHTML = `<p class="of-hint" style="margin:0 0 8px">កំពុងបើក Messenger ក្នុង <b id="done-cd">3</b> វិនាទី · ` +
+    (auto ? "ហាងនឹងផ្ញើសារការកម្មង់ឲ្យអ្នកដោយស្វ័យប្រវត្តិ" : "សារការកម្មង់ត្រូវបានចម្លង ប្រសិនបើមិនបង្ហាញ សូមបិទភ្ជាប់ (Paste)") + `</p>` +
     `<a class="sheet-confirm" href="${esc(url)}" style="display:block;text-decoration:none;text-align:center">បើក Messenger ឥឡូវ</a>`;
   let n = 3;
   const tick = () => {
@@ -3789,17 +3791,8 @@ async function cToken() {
 }
 function openAuth(mode, sub) {
   $c("au-title").textContent = "ចូលគណនី";
-  $c("au-sub").textContent = sub || "ចូលគណនីតាម Facebook ឬ Telegram ដើម្បីតាមដានការកម្មង់ និងទទួលដំណឹង";
-  $c("au-err").textContent = ""; $c("authsheet").classList.add("open"); tgPrep().catch(() => {}); fbCheck();
-}
-// បង្ហាញប៊ូតុង Facebook លុះត្រាតែបានបើក Facebook ក្នុង Supabase (Authentication → Providers)
-let fbOn = null;
-async function fbCheck() {
-  const b = document.getElementById("au-facebook"); if (!b) return;
-  try {
-    if (fbOn === null) { const r = await fetch(`${SB_URL}/auth/v1/settings`, { headers: { apikey: SB_KEY } }); const j = await r.json(); fbOn = !!(j && j.external && j.external.facebook); }
-  } catch (e) { fbOn = false; }
-  b.style.display = fbOn ? "flex" : "none";
+  $c("au-sub").textContent = sub || "ចូលគណនីតាម Telegram ដើម្បីតាមដានការកម្មង់ និងទទួលដំណឹង";
+  $c("au-err").textContent = ""; $c("authsheet").classList.add("open"); tgPrep().catch(() => {});
 }
 function oauth(provider) {
   try { sessionStorage.setItem("authResume", afterAuth === openCheckout ? "cart" : (afterAuth && afterAuth.ord ? "ord" : "")); } catch (e) {}
@@ -3835,7 +3828,6 @@ async function tgStart(link) {
   } catch (e) { er.textContent = "មិនអាចតភ្ជាប់ Telegram បានទេ"; }
 }
 $c("au-telegram").onclick = () => tgStart(false);
-$c("au-facebook").onclick = () => oauth("facebook");
 $c("tg-link").onclick = () => tgStart(true);
 async function tgStatus() {
   const st = $c("tg-st"), b = $c("tg-link"); if (!st || !CU.sess) return;
