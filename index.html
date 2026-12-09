@@ -2585,7 +2585,6 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div style="margin-top:6px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#3F7D5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></div>
       <h3 style="margin:6px 0 6px">បានទទួលការកម្មង់ហើយ</h3>
       <p class="of-hint" style="margin-bottom:14px">សូមអរគុណ! យើងនឹងទំនាក់ទំនងអ្នកតាមលេខទូរស័ព្ទ ដើម្បីបញ្ជាក់ និងដឹកជញ្ជូនទំនិញ។</p>
-      <div id="done-msg" style="display:none;margin-bottom:12px"></div>
       <button class="sheet-cancel" id="done-ok" type="button">បិទ</button>
     </div>
   </div>
@@ -2901,8 +2900,6 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   ownerImg: "",
   logoImg: "",             // រូប Logo (URL)
   coverImg: "",            // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
-  msgAfterOrder: true,     // បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច
-  msgPageSend: false,      // Page ផ្ញើសារការកម្មង់ឲ្យភ្ញៀវដោយស្វ័យប្រវត្តិ (ត្រូវមាន webhook fb-messenger)
   showTimer: 1,            // 1 = បង្ហាញម៉ោងរាប់ថយក្រោយបញ្ចុះតម្លៃ
   requireLogin: 0,         // 1 = ភ្ញៀវត្រូវចូលគណនីមុនទិញ
   statsUrl: "",             // URL របស់ Worker ស្ថិតិ (ទទេ = មិនប្រើ)
@@ -3171,39 +3168,9 @@ function copyText(t, el) {
   try { navigator.clipboard.writeText(t).catch(() => {}); } catch (e) {}
   if (el) { const o = el.textContent; el.textContent = "ចម្លងហើយ ✓"; setTimeout(() => { el.textContent = o; }, 1500); }
 }
-// បើក Messenger ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច ជាមួយសារសង្ខេបការកម្មង់ (ចម្លងទុកក្នុង clipboard ផងដែរ)
-let msgTimer = 0;
-function msgSummary(code, P) {
-  const lines = P.items.map((i) => `- ${i.name}${i.size ? " (" + i.size + ")" : ""} x${i.qty} = ${formatRiel(i.price * i.qty)}`);
-  const total = Math.max(0, (P.sub || 0) - (P.disc || 0));
-  return `សួស្តី ខ្ញុំទើបកម្មង់ទំនិញ\nលេខកូដ: ${code || "-"}\n${lines.join("\n")}\nសរុប: ${formatRiel(total)}\nទូរស័ព្ទ: ${P.contact.phone}\nទីតាំង: ${P.contact.loc}`;
-}
-function stopAutoMessenger() { clearTimeout(msgTimer); msgTimer = 0; }
-function autoMessenger(code, P) {
-  stopAutoMessenger();
-  const box = document.getElementById("done-msg"); if (box) { box.style.display = "none"; box.innerHTML = ""; }
-  const link = String(settings.messenger || "").trim();
-  if (!box || !link || settings.msgAfterOrder === false || !P || !P.items) return;
-  const isMe = /(^|\/\/)m\.me\//i.test(link), sep = link.includes("?") ? "&" : "?";
-  const auto = isMe && settings.msgPageSend === true && code;   // Page ផ្ញើសារឲ្យដោយស្វ័យប្រវត្តិ (ref = លេខកូដការកម្មង់)
-  const text = msgSummary(code, P);
-  const url = auto ? link + sep + "ref=" + encodeURIComponent(code) : isMe ? link + sep + "text=" + encodeURIComponent(text) : link;
-  if (!auto) { try { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {}); } catch (e) {} }
-  box.style.display = "";
-  box.innerHTML = `<p class="of-hint" style="margin:0 0 8px">កំពុងបើក Messenger ក្នុង <b id="done-cd">3</b> វិនាទី · ` +
-    (auto ? "ហាងនឹងផ្ញើសារការកម្មង់ឲ្យអ្នកដោយស្វ័យប្រវត្តិ" : "សារការកម្មង់ត្រូវបានចម្លង ប្រសិនបើមិនបង្ហាញ សូមបិទភ្ជាប់ (Paste)") + `</p>` +
-    `<a class="sheet-confirm" href="${esc(url)}" style="display:block;text-decoration:none;text-align:center">បើក Messenger ឥឡូវ</a>`;
-  let n = 3;
-  const tick = () => {
-    const c = document.getElementById("done-cd"); if (c) c.textContent = n;
-    if (n-- <= 0) { stopAutoMessenger(); window.location.href = url; } else msgTimer = setTimeout(tick, 1000);
-  };
-  tick();
-}
 function orderDone(btn, code, phone, P) {
   if (code) { lastOrder = { code, phone }; try { localStorage.setItem("lastOrder", JSON.stringify(lastOrder)); } catch (e) {} }
   document.getElementById("donesheet").classList.add("open");
-  autoMessenger(code, P);
   if (!btn) return;
   const orig = btn.innerHTML;
   btn.classList.add("added");
@@ -3396,8 +3363,8 @@ sheetConfirm.addEventListener("click", async () => {
   if (P.pay === "qr" && code) { payMode = "cod"; showQr(code, P); return; }
   orderDone(P.btn, code, P.contact.phone, P);
 });
-document.getElementById("done-ok").addEventListener("click", () => { stopAutoMessenger(); document.getElementById("donesheet").classList.remove("open"); });
-document.getElementById("donesheet").addEventListener("click", (e) => { if (e.target.id === "donesheet") { stopAutoMessenger(); e.target.classList.remove("open"); } });
+document.getElementById("done-ok").addEventListener("click", () => document.getElementById("donesheet").classList.remove("open"));
+document.getElementById("donesheet").addEventListener("click", (e) => { if (e.target.id === "donesheet") e.target.classList.remove("open"); });
 const $t = (id) => document.getElementById(id);
 const STEPS = [["new", "បានទទួលការកម្មង់"], ["contacted", "កំពុងរៀបចំ"], ["shipping", "កំពុងដឹកជញ្ជូន"], ["done", "ដឹកដល់ហើយ"]];
 // ការតាមដានការដឹកជញ្ជូន ត្រូវចូលគណនីសិន
