@@ -730,6 +730,7 @@ const SETTINGS = {        // ការកំណត់រចនា និងហ�
   ownerImg: "",
   headerImg: "",
   coverImg: "",          // រូបផ្ទាំងខាងក្រោយ (ផ្ទាំងធំលើទំព័រដើម)
+  tgAfterOrder: true,    // លោតចូល Telegram Bot ដោយស្វ័យប្រវត្តិ ក្រោយកម្មង់រួច
   headerName: "",
   adminImg: "",
   showTimer: 1,
@@ -1696,6 +1697,7 @@ function openAdminPanel() {
       <label class="ad-field">ពិពណ៌នាហាង (បង្ហាញក្នុងទំព័រហាង)<textarea class="ad-input" data-s="about" rows="3" style="min-height:84px">${esc(settings.about || "")}</textarea></label>
       <label class="ad-field">លេខទូរស័ព្ទ<input class="ad-input" data-s="phone" inputmode="tel" value="${esc(settings.phone)}" /></label>
       <label class="ad-field">Username Telegram (គ្មាន @)<input class="ad-input" data-s="telegram" value="${esc(settings.telegram)}" /></label>
+      <label class="ad-check"><input type="checkbox" data-s="tgAfterOrder" ${settings.tgAfterOrder === false ? "" : "checked"}> លោតចូល Telegram Bot ដោយស្វ័យប្រវត្តិ ក្រោយភ្ញៀវកម្មង់រួច (សម្រាប់អ្នកមិនទាន់ចូលគណនី)</label>
       <label class="ad-field">តំណ Messenger / Facebook<input class="ad-input" data-s="messenger" value="${esc(settings.messenger)}" /></label>
       <label class="ad-field">ចំណងជើងខ្សែបញ្ចុះតម្លៃ<input class="ad-input" data-s="flashTitle" value="${esc(settings.flashTitle)}" /></label>
       <label class="ad-field">ចំនួនទំនិញបញ្ចុះក្នុងមួយរង្វង់<input class="ad-input" data-s="saleCount" data-num="1" type="number" min="1" max="${PRODUCTS.length}" inputmode="numeric" value="${settings.saleCount}" /></label>
