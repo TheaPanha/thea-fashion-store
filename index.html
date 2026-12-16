@@ -2379,6 +2379,12 @@ html body #lb-tools .catnav button { flex: none; background: #fff !important; co
 html body #lb-tools .catnav button.sale { color: #D73211 !important; }
 html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7A3D, #EE4D2D) !important; color: #fff !important; border-color: transparent !important; box-shadow: 0 6px 14px rgba(238,77,45,.32); }
 </style>
+<style id="sheet-x-style">
+.sheet{position:relative}
+.sheet-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#444;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0;z-index:5;-webkit-tap-highlight-color:transparent}
+.sheet-x:active{background:rgba(0,0,0,.16)}
+.sheet-x svg{display:block;pointer-events:none}
+</style>
 </head>
 <body>
   <div class="announce" id="announce"><span id="announce-text"></span></div>
@@ -2586,7 +2592,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <h3 style="margin:6px 0 6px">បានទទួលការកម្មង់ហើយ</h3>
       <p class="of-hint" style="margin-bottom:14px">សូមអរគុណ! យើងនឹងទំនាក់ទំនងអ្នកតាមលេខទូរស័ព្ទ ដើម្បីបញ្ជាក់ និងដឹកជញ្ជូនទំនិញ។</p>
       <div id="done-msg" style="display:none;margin-bottom:12px"></div>
-      <button class="sheet-cancel" id="done-ok" type="button">បិទ</button>
+      <button class="sheet-x" id="done-ok" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
 
@@ -2598,7 +2604,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <button type="button" class="of-btn" id="au-telegram" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;font-size:15px;margin-bottom:10px;background:#229ED9;border-color:#229ED9;color:#fff">
         <i class="fa-brands fa-telegram" style="font-size:18px"></i> Telegram</button>
       <div class="of-hint" id="au-err" style="color:#B8213F;text-align:center"></div>
-      <button class="sheet-cancel" id="au-close" type="button">បិទ</button>
+      <button class="sheet-x" id="au-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
 
@@ -2618,15 +2624,12 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
         <select class="of-input" id="pf-comm" aria-label="ឃុំ / សង្កាត់" style="display:none"></select>
         <select class="of-input" id="pf-vill" aria-label="ភូមិ" style="display:none"></select>
         <input class="of-input" id="pf-addr" type="text" placeholder="ផ្ទះលេខ ផ្លូវ ឬចំណុចសម្គាល់" style="margin-bottom:12px" />
-        <div class="pf-lb">Telegram</div>
-        <div class="of-hint" id="tg-st" style="margin:0 0 6px"></div>
-        <button type="button" class="of-btn" id="tg-link" style="width:100%;padding:11px;margin-bottom:12px;background:#229ED9;border-color:#229ED9;color:#fff">ភ្ជាប់ Telegram</button>
                 <button class="sheet-confirm" id="pf-save" type="button" style="margin-top:2px">រក្សាទុកព័ត៌មាន</button>
         <div class="of-hint" id="pf-msg" style="text-align:center;margin:8px 0 0"></div>
       </div>
       <button class="sheet-cancel" id="my-out" type="button">ចេញពីគណនី</button>
       <button class="sheet-cancel" id="my-del" type="button" style="color:#B8213F">លុបគណនីរបស់ខ្ញុំ</button>
-      <button class="sheet-cancel" id="my-close" type="button">បិទ</button>
+      <button class="sheet-x" id="my-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
 
@@ -2646,7 +2649,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
         </div>
       </div>
       <div id="my-list"></div>
-      <button class="sheet-cancel" id="ord-close" type="button">បិទ</button>
+      <button class="sheet-x" id="ord-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
 
@@ -2661,7 +2664,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div class="cart-sum" id="cart-sum"></div>
       <button class="sheet-confirm" id="cart-go" type="button">បន្តទៅកម្មង់</button>
       <button class="sheet-cancel" id="cart-clear" type="button" style="color:#B8213F">សម្អាតកន្ត្រក</button>
-      <button class="sheet-cancel" id="cart-close" type="button">បិទ</button>
+      <button class="sheet-x" id="cart-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
 
@@ -2674,7 +2677,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
       <div id="add-color-wrap" style="display:none"><div class="of-hint" style="margin-top:10px">ជ្រើសរើសពណ៌</div>
       <div class="sizes" id="add-colors"></div></div>
       <button class="sheet-confirm" id="add-confirm" type="button" style="display:none;margin-top:12px" disabled>ដាក់ក្នុងកន្ត្រក</button>
-      <button class="sheet-cancel" id="add-close" type="button">បិទ</button>
+      <button class="sheet-x" id="add-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
     </div>
   </div>
   <div class="sheet-backdrop" id="rvsheet">
@@ -2687,7 +2690,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
     <input type="file" id="rv-file" accept="image/*" multiple hidden />
     <p class="of-hint" id="rv-msg"></p>
     <button class="sheet-confirm" id="rv-send" type="button">ផ្ញើវាយតម្លៃ</button>
-    <button class="sheet-cancel" id="rv-close" type="button">បិទ</button>
+    <button class="sheet-x" id="rv-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   </div>
 </div>
 <div class="sheet-backdrop" id="asksheet">
@@ -2696,7 +2699,7 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
     <h3 id="ask-title" style="margin:6px 0 2px">សួរម្ចាស់ហាង</h3>
     <textarea id="ask-text" placeholder="វាយសំណួររបស់អ្នក..."></textarea>
     <div class="ask-links" id="ask-links"></div>
-    <button class="sheet-cancel" id="ask-close" type="button">បិទ</button>
+    <button class="sheet-x" id="ask-close" type="button" aria-label="បិទ"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
   </div>
 </div>
 <div id="toast"></div>
@@ -3819,7 +3822,6 @@ async function tgStart(link) {
   } catch (e) { er.textContent = "មិនអាចតភ្ជាប់ Telegram បានទេ"; }
 }
 $c("au-telegram").onclick = () => tgStart(false);
-$c("tg-link").onclick = () => tgStart(true);
 async function tgStatus() {
   const st = $c("tg-st"), b = $c("tg-link"); if (!st || !CU.sess) return;
   try {
