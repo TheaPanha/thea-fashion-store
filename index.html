@@ -2384,6 +2384,9 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
 .sheet-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.08);color:#444;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0;z-index:5;-webkit-tap-highlight-color:transparent}
 .sheet-x:active{background:rgba(0,0,0,.16)}
 .sheet-x svg{display:block;pointer-events:none}
+.sheet-handle{display:none!important}
+html:has(.sheet-backdrop.open),body:has(.sheet-backdrop.open){overflow:hidden!important;overscroll-behavior:none}
+.sheet-backdrop,.sheet{overscroll-behavior:contain}
 </style>
 <style id="my-act-style">
 .my-act{width:100%;height:48px;margin:10px 0 0;padding:0 16px;border-radius:999px;font-family:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,background .15s}
@@ -2393,6 +2396,37 @@ html body #lb-tools .catnav button.on { background: linear-gradient(135deg, #FF7
 .my-act-out:active{background:#EDE5DA}
 .my-act-del{margin-top:8px;background:#FFF1F3;border:1.5px solid #F5CBD3;color:#B8213F}
 .my-act-del:active{background:#FFE1E6}
+</style>
+<style id="ui-polish-2">
+html body .topbar{border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,#F53D2D,#FF6633)!important}
+html body .wrap{padding-top:0!important}
+html body .lb{max-width:none;margin-top:0}
+html body .lb-cover{background:linear-gradient(170deg,#FF6633 0%,#F53D2D 52%,#D73211 100%)!important;margin-top:-1px}
+html body .lb-card{width:calc(100% - 28px);max-width:512px;margin-left:auto;margin-right:auto}
+html body #recent-section{margin:12px 14px 2px;padding:10px 0;border-radius:16px}
+html body #recent-section .rv-head{padding:0 12px 8px}
+html body #recent-section h2{font-size:13.5px}
+html body #recent-section h2::before{font-size:9px;margin-right:5px}
+html body #recent-section .rv-clear{font-size:11.5px;padding:4px}
+html body #recent-section .rv-row{gap:8px;padding:0 12px}
+html body #recent-section .rv-card{flex:0 0 76px}
+html body #recent-section .rv-img{border-radius:10px}
+html body #recent-section .rv-name{font-size:11px;margin-top:4px}
+html body #recent-section .rv-price{font-size:11.5px}
+html body #catnav,html body #lb-tools #catnav,html body #lb-tools .catnav,html body section.sp-cats{display:none!important}
+.progress,#progress{display:none!important}
+.sheet-backdrop .sheet{background:linear-gradient(180deg,#FFF7EE 0,#FFFFFF 90px)!important;border-radius:30px 30px 0 0!important;padding:24px 22px calc(24px + env(safe-area-inset-bottom))!important;box-shadow:0 -18px 50px rgba(70,30,10,.28)!important;max-height:90vh}
+.sheet-backdrop .sheet h3{font-size:22px!important;font-weight:800!important;color:#2B1A10!important;letter-spacing:-.2px;padding-right:48px;margin:0 0 4px!important}
+.sheet-backdrop .sheet .of-hint{color:#8A7A6C!important;font-size:14px!important;line-height:1.55;margin-bottom:14px}
+.sheet-x{top:18px!important;right:18px!important;background:#F3ECE3!important;color:#6B5B4E!important}
+.sheet-backdrop .of-input{width:100%;height:48px;padding:0 14px;border-radius:14px!important;border:1.5px solid #EADFD2!important;background:#FBF7F1!important;color:#2B1A10;font-size:15px;transition:border-color .15s,box-shadow .15s,background .15s;margin-bottom:6px}
+.sheet-backdrop .of-input:focus{outline:0;border-color:#E4572E!important;background:#fff!important;box-shadow:0 0 0 4px rgba(228,87,46,.14)}
+.sheet-backdrop .pf-lb{font-size:12.5px!important;font-weight:700!important;color:#8A6F5A!important;margin:12px 2px 6px!important;letter-spacing:.2px}
+.sheet-backdrop .pf-av{box-shadow:0 0 0 4px #fff,0 0 0 6px #F3C9B5,0 8px 20px rgba(228,87,46,.25)!important}
+.sheet-backdrop .sheet-confirm{width:100%;height:52px;border:0!important;border-radius:999px!important;background:linear-gradient(135deg,#F0713A,#D6401C)!important;color:#fff!important;font-size:16px;font-weight:800;box-shadow:0 8px 20px rgba(214,64,28,.35)!important;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s}
+.sheet-backdrop .sheet-confirm:active{transform:scale(.98)}
+.sheet-backdrop #au-telegram{height:52px;border-radius:999px!important;font-size:16px!important;font-weight:700;box-shadow:0 8px 20px rgba(34,158,217,.35)!important;border:0!important}
+.sheet-backdrop .pf-box{background:#fff;border:1px solid #F0E6DA;border-radius:20px;padding:16px 14px;margin-bottom:6px;box-shadow:0 4px 14px rgba(120,70,30,.06)}
 </style>
 </head>
 <body>
@@ -4156,7 +4190,7 @@ document.addEventListener("keydown", (e) => {
 })();
 
 // ---------- ប្រភេទទំនិញ (ម៉ឺនុយ) ----------
-const CATS = [["all", "ទាំងអស់"], ["sale", "បញ្ចុះតម្លៃ"], ["top", "អាវ"], ["bottom", "ខោ"], ["dress", "សំពត់ · រ៉ូប"], ["set", "ឈុត"], ["acc", "គ្រឿងបន្ថែម"]];
+const CATS = [["all", "ទាំងអស់"], ["sale", "បញ្ចុះតម្លៃ"], ["top", "អាវ"], ["bottom", "ខោ"], ["set", "ឈុត"], ["acc", "គ្រឿងបន្ថែម"]];
 let activeCat = "all";
 let query = "", sortBy = "default";
 let fSale = false, fStock = false, pMin = 0, pMax = 0;
@@ -4181,7 +4215,7 @@ function catOf(p) {
 }
 function renderCatNav() {
   const nav = document.getElementById("catnav");
-  nav.innerHTML = "";
+  nav.innerHTML = ""; return;
   CATS.forEach(([k, label]) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -5247,6 +5281,20 @@ window.addEventListener("storage", (e) => { if (e.key === "adminImages" && admin
   window.checkRestockAlerts=check;
   document.addEventListener("DOMContentLoaded",function(){setTimeout(check,2500)});
 })();
+</script>
+<script>
+/* lock background scroll while a bottom sheet is open; scrolling inside the sheet stays free */
+document.addEventListener("touchmove", function (e) {
+  if (!document.querySelector(".sheet-backdrop.open")) return;
+  var el = e.target;
+  while (el && el.nodeType === 1 && el !== document.body) {
+    var oy = getComputedStyle(el).overflowY;
+    if ((oy === "auto" || oy === "scroll") && el.scrollHeight > el.clientHeight + 1) return;
+    if (el.classList && el.classList.contains("sheet-backdrop")) break;
+    el = el.parentElement;
+  }
+  e.preventDefault();
+}, { passive: false });
 </script>
 </body>
 </html>
