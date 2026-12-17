@@ -2398,10 +2398,12 @@ html:has(.sheet-backdrop.open),body:has(.sheet-backdrop.open){overflow:hidden!im
 .my-act-del:active{background:#FFE1E6}
 </style>
 <style id="ui-polish-2">
-html body .topbar{border-radius:0!important;box-shadow:none!important;background:linear-gradient(180deg,#F53D2D,#FF6633)!important}
-html body .wrap{padding-top:0!important}
+html body .announce{position:relative;z-index:30}
+html body .topbar{position:relative!important;top:auto!important;z-index:20;border-radius:0!important;box-shadow:none!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+html body .topbar::before,html body .topbar::after{display:none!important}
+html body .wrap{padding-top:0!important;margin-top:-70px;position:relative}
 html body .lb{max-width:none;margin-top:0}
-html body .lb-cover{background:linear-gradient(170deg,#FF6633 0%,#F53D2D 52%,#D73211 100%)!important;margin-top:-1px}
+html body .lb-cover{height:220px!important;margin-top:0!important;border-radius:0 0 38px 38px!important;background:linear-gradient(155deg,#FF8A4C 0%,#F53D2D 52%,#D73211 100%)!important}
 html body .lb-card{width:calc(100% - 28px);max-width:512px;margin-left:auto;margin-right:auto}
 html body #recent-section{margin:12px 14px 2px;padding:10px 0;border-radius:16px}
 html body #recent-section .rv-head{padding:0 12px 8px}
